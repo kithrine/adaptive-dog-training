@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biscuit mockup: 05-feedback-sheet-partly-no</title><style>body{font-family:-apple-system,"Segoe UI",Inter,sans-serif;background:#fafaf8;color:#222;margin:0;padding:24px}h2{font-size:22px;margin:0 0 6px}.subtitle{color:#666;font-size:14px;margin:0 0 12px;max-width:900px}.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.card{border:1px solid #e5e5e5;border-radius:16px;padding:12px;background:#fff;max-width:380px}.card-body h3{font-size:15px;margin:10px 0 4px}.card-body p{font-size:13px;color:#555;margin:0}</style></head><body>
+<style>
+  .phones { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
+  .phone { width: 300px; background: #F7F1E6; border: 10px solid #2B2622; border-radius: 36px; overflow: hidden; color: #2B2622; font-family: -apple-system, "Segoe UI", Inter, sans-serif; display: flex; flex-direction: column; height: 660px; position: relative; }
+  .status { font-size: 11px; display: flex; justify-content: space-between; padding: 8px 18px 0; color: #7B7168; }
+  .dim { position: absolute; inset: 0; background: rgba(43,38,34,.35); }
+  .bg { padding: 10px 16px; opacity: .9; }
+  .bg .name { font-size: 18px; font-weight: 700; }
+  .bg .meta { font-size: 11px; color: #7B7168; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #FFFDF9; border-radius: 22px 22px 0 0; padding: 10px 16px 18px; box-shadow: 0 -8px 30px rgba(0,0,0,.15); }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: #E8DFCF; margin: 0 auto 10px; }
+  .q { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .lab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; margin: 10px 0 6px; }
+  .seg { display: flex; gap: 6px; }
+  .seg div { flex: 1; text-align: center; border: 1px solid #D9B88C; border-radius: 10px; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #7B7168; }
+  .seg div.on { background: #D9B88C; color: #2B2622; }
+  .nums { display: flex; gap: 4px; }
+  .nums div { flex: 1; text-align: center; border: 1px solid #E8DFCF; border-radius: 8px; padding: 8px 0; font-size: 12px; font-weight: 600; }
+  .nums div.on { background: #7A9B76; color: #fff; border-color: #7A9B76; }
+  .nums div.zero.on { background: #B9AD9B; border-color: #B9AD9B; }
+  .two { display: flex; gap: 8px; }
+  .two > div { flex: 1; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; border: 1px solid #E8DFCF; border-radius: 10px; padding: 6px 10px; }
+  .stepper b { font-size: 18px; }
+  .stepper span { width: 26px; height: 26px; border-radius: 50%; background: #EFE3CF; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .why { background: #FFF; border: 1.5px solid #C8613D; border-radius: 12px; padding: 10px; margin-top: 4px; }
+  .why .t { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .why .h { font-size: 11px; color: #7B7168; line-height: 1.4; }
+  .why .area { margin-top: 8px; min-height: 58px; border-radius: 8px; background: #F7F1E6; font-size: 11px; color: #9A8F84; padding: 8px; line-height: 1.4; }
+  .quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .quick span { font-size: 10px; border: 1px solid #E8DFCF; border-radius: 999px; padding: 4px 8px; color: #7B7168; }
+  .btn { display: block; text-align: center; background: #C8613D; color: #fff; font-weight: 600; font-size: 14px; border-radius: 12px; padding: 12px; margin-top: 12px; }
+  .cap { text-align: center; font-size: 12px; color: #555; margin-top: 6px; max-width: 300px; }
+  .opt-note { font-size: 13px; color: #555; max-width: 400px; margin: 0 auto; }
+</style>
+
+<h2>Feedback sheet v2: when it didn't go to plan</h2>
+<p class="subtitle">Picking "Partly" or "No" changes the sheet: it asks how many reps happened (zero allowed), how many of those worked, and makes "what happened?" the main question with quick chips so it is easy to answer with one hand.</p>
+
+<div class="phones">
+  <div>
+    <div class="phone">
+      <div class="status"><span>9:46</span><span>●●●</span></div>
+      <div class="bg"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · 10 ft · 10 reps</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="q">How did it go?</div>
+        <div class="lab">Did you finish?</div>
+        <div class="seg"><div>Yes</div><div class="on">Partly</div><div>No</div></div>
+        <div class="two">
+          <div><div class="lab">Reps you got through</div><div class="stepper"><span>−</span><b>6</b><span>+</span></div></div>
+          <div><div class="lab">Of those, came</div><div class="stepper"><span>−</span><b>3</b><span>+</span></div></div>
+        </div>
+        <div class="why">
+          <div class="t">What happened?</div>
+          <div class="h">The more you tell us, the better tomorrow's plan. What stopped the session, and what was Bailey doing?</div>
+          <div class="quick"><span>Got distracted</span><span>Lost interest</span><span>I ran out of time</span><span>Too excited</span><span>Scared of something</span><span>Something else</span></div>
+          <div class="area">He kept running to the window after the third rep, there was a dog outside...</div>
+        </div>
+        <div class="btn">Done</div>
+      </div>
+    </div>
+    <div class="cap">Partly · reps attempted + reps that worked, then the open question with chips</div>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="status"><span>9:46</span><span>●●●</span></div>
+      <div class="bg"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · 10 ft · 10 reps</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="q">How did it go?</div>
+        <div class="lab">Did you finish?</div>
+        <div class="seg"><div>Yes</div><div>Partly</div><div class="on">No</div></div>
+        <div class="lab">How many reps did you manage, if any?</div>
+        <div class="nums"><div class="zero on">0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5+</div></div>
+        <div class="why">
+          <div class="t">What got in the way?</div>
+          <div class="h">No judgment. Knowing why helps us make tomorrow fit real life.</div>
+          <div class="quick"><span>No time today</span><span>Bailey seemed unwell</span><span>Too distracted to start</span><span>Didn't understand the exercise</span><span>Something else</span></div>
+          <div class="area">Tell us what happened...</div>
+        </div>
+        <div class="btn">Done</div>
+      </div>
+    </div>
+    <div class="cap">No · zero is first; the reason chips double as the skip reason the engine already expects</div>
+  </div>
+</div>
+
+<p class="opt-note">If the owner taps a number above 0 on the "No" sheet, the "of those, came" stepper appears too. Engine side: any attempt count of 3 or more becomes a counted signal; fewer than 3 is treated as a skip with a reason, and the note gets interpreted either way.</p>
+
+</body></html>

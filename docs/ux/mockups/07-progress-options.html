@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biscuit mockup: 07-progress-options</title><style>body{font-family:-apple-system,"Segoe UI",Inter,sans-serif;background:#fafaf8;color:#222;margin:0;padding:24px}h2{font-size:22px;margin:0 0 6px}.subtitle{color:#666;font-size:14px;margin:0 0 12px;max-width:900px}.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.card{border:1px solid #e5e5e5;border-radius:16px;padding:12px;background:#fff;max-width:380px}.card-body h3{font-size:15px;margin:10px 0 4px}.card-body p{font-size:13px;color:#555;margin:0}</style></head><body>
+<style>
+  .phones { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
+  .phone { width: 310px; background: #F7F1E6; border: 10px solid #2B2622; border-radius: 36px; overflow: hidden; color: #2B2622; font-family: -apple-system, "Segoe UI", Inter, sans-serif; display: flex; flex-direction: column; height: 680px; }
+  .status { font-size: 11px; display: flex; justify-content: space-between; padding: 8px 18px 0; color: #7B7168; }
+  .hdr { padding: 10px 16px 4px; }
+  .hdr .hi { font-size: 20px; font-weight: 600; }
+  .hdr .sub { font-size: 12px; color: #7B7168; margin-top: 2px; }
+  .body { flex: 1; padding: 6px 14px; overflow: hidden; font-size: 12px; line-height: 1.4; }
+  .week { display: flex; gap: 6px; margin-bottom: 10px; }
+  .wk { flex: 1; background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 12px; padding: 7px 8px; text-align: center; }
+  .wk b { display: block; font-size: 16px; }
+  .wk span { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: #7B7168; }
+  .t { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; margin: 8px 0 6px; }
+  .skill { background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+  .skill .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .skill .name { font-size: 14px; font-weight: 700; }
+  .skill .stg { font-size: 10px; color: #7B7168; }
+  .stages { display: flex; gap: 4px; margin: 6px 0; }
+  .stages i { flex: 1; height: 6px; border-radius: 3px; background: #E8DFCF; display: block; }
+  .stages i.done { background: #7A9B76; }
+  .stages i.cur { background: #D9B88C; }
+  .skill .st { font-size: 11.5px; }
+  .skill .st.good { color: #4F7A4B; }
+  .skill .st.hold { color: #9A6A2A; }
+  .badge { display: inline-block; font-size: 9px; background: #EFE3CF; border-radius: 999px; padding: 2px 7px; margin-left: 6px; color: #7B7168; }
+  .maint { display: flex; align-items: center; gap: 8px; padding: 7px 4px; border-bottom: 1px solid #E8DFCF; }
+  .maint .ok { width: 16px; height: 16px; border-radius: 50%; background: #7A9B76; flex-shrink: 0; }
+  .maint .nm { font-weight: 600; font-size: 12.5px; flex: 1; }
+  .maint .m { font-size: 10.5px; color: #7B7168; }
+  .link { font-size: 11px; color: #C8613D; font-weight: 600; text-align: center; margin-top: 8px; }
+  .tabs { display: flex; border-top: 1px solid #E8DFCF; background: #FFFDF9; padding: 8px 0 14px; }
+  .tab { flex: 1; text-align: center; font-size: 10px; color: #7B7168; }
+  .tab.on { color: #C8613D; font-weight: 600; }
+  .tab .ic { display: block; width: 18px; height: 18px; margin: 0 auto 2px; border-radius: 6px; background: #E8DFCF; }
+  .tab.on .ic { background: #C8613D; }
+  .day { display: flex; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #E8DFCF; }
+  .day .d { width: 40px; font-size: 10px; color: #7B7168; flex-shrink: 0; padding-top: 2px; }
+  .day .c { flex: 1; }
+  .day .c b { font-size: 12px; }
+  .day .c p { margin: 0; font-size: 11px; color: #7B7168; }
+  .day .ms { background: #F3EAD9; border-left: 3px solid #D9B88C; border-radius: 0 8px 8px 0; padding: 5px 8px; font-size: 11px; margin-top: 4px; }
+  .stat { background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+  .stat .n { font-size: 24px; font-weight: 700; }
+  .stat .l { font-size: 10px; color: #7B7168; text-transform: uppercase; letter-spacing: .06em; }
+  .chart { display: flex; align-items: flex-end; gap: 4px; height: 56px; margin-top: 8px; }
+  .chart i { flex: 1; background: #D9B88C; border-radius: 3px 3px 0 0; display: block; }
+  .grid2 { display: flex; gap: 8px; }
+  .grid2 .stat { flex: 1; }
+  .opt-note { font-size: 13px; color: #555; max-width: 400px; margin: 0 auto; }
+</style>
+
+<h2>The Progress tab: "am I getting anywhere?"</h2>
+<p class="subtitle">Constraint from the decisions: no numeric confidence score (D-019); plain-language status per skill (FR-100); session history available (FR-101). The question is what the tab leads with.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Bailey's progress</div><div class="sub">Week 3 · Puppy foundations</div></div>
+          <div class="body">
+            <div class="week"><div class="wk"><b>11</b><span>sessions this week</span></div><div class="wk"><b>5</b><span>day streak</span></div><div class="wk"><b>1</b><span>new stage</span></div></div>
+            <div class="t">Working on</div>
+            <div class="skill"><div class="top"><span class="name">Recall</span><span class="stg">Stage 2 of 5 · Mid indoor</span></div><div class="stages"><i class="done"></i><i class="cur"></i><i></i><i></i><i></i></div><div class="st good">Progressing well. Nearly ready for a new room.</div></div>
+            <div class="skill"><div class="top"><span class="name">Potty training</span><span class="stg">Stage 2 of 4 · Scheduled intervals</span></div><div class="stages"><i class="done"></i><i class="cur"></i><i></i><i></i></div><div class="st">On schedule. Stage 3 unlocks as his bladder matures (~16 wks).</div></div>
+            <div class="skill"><div class="top"><span class="name">Socialization</span><span class="stg">Window open · 2 wks left</span></div><div class="stages"><i class="done"></i><i class="done"></i><i class="cur"></i><i></i></div><div class="st hold">14 of 20 exposures. Let's prioritize new people this week.</div></div>
+            <div class="t">Coming soon</div>
+            <div class="maint"><span class="nm" style="color:#7B7168">Leash walking</span><span class="m">joins when recall settles</span></div>
+            <div class="link">See session journal ›</div>
+          </div>
+          <div class="tabs"><div class="tab"><span class="ic"></span>Today</div><div class="tab on"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Skill cards with plain-language status</h3>
+      <p>A small "this week" strip, then one card per active skill: stage dots, stage name, and a one-sentence status generated from the engine's state. Deferred and maintained skills below; journal one tap away. Recommended.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Bailey's journal</div><div class="sub">Week 3 · 11 sessions this week</div></div>
+          <div class="body">
+            <div class="day"><div class="d">Today</div><div class="c"><b>Recall · 8 of 10</b><p>Two misses, both window-related.</p></div></div>
+            <div class="day"><div class="d">Yesterday</div><div class="c"><b>Recall · 9 of 10</b><p>Strong. Sit · 6 of 8.</p><div class="ms">Recall moved to Stage 2: Mid indoor</div></div></div>
+            <div class="day"><div class="d">Dec 20</div><div class="c"><b>Potty · no accidents</b><p>Recall · 8 of 10. Socialization: met 2 new people.</p></div></div>
+            <div class="day"><div class="d">Dec 19</div><div class="c"><b>Recall · 7 of 10</b><p>Skipped sit, no time.</p></div></div>
+            <div class="day"><div class="d">Dec 18</div><div class="c"><b>Potty · 1 accident</b><p>Right after a nap; schedule adjusted.</p></div></div>
+            <div class="link">Skill overview ›</div>
+          </div>
+          <div class="tabs"><div class="tab"><span class="ic"></span>Today</div><div class="tab on"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Journal first</h3>
+      <p>A chronological feed of sessions and milestones, with the skill overview one tap away. Satisfying to scroll and honest about effort. Risk: it shows what happened, not where things stand; the "nearly ready for a new room" sentence is the retention hook and it's buried.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Bailey's stats</div><div class="sub">Week 3</div></div>
+          <div class="body">
+            <div class="grid2"><div class="stat"><div class="n">34</div><div class="l">sessions</div></div><div class="stat"><div class="n">5</div><div class="l">day streak</div></div></div>
+            <div class="stat"><div class="l">Recall success, last 14 days</div><div class="chart"><i style="height:30%"></i><i style="height:40%"></i><i style="height:35%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:75%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:85%"></i><i style="height:90%"></i><i style="height:80%"></i><i style="height:80%"></i></div></div>
+            <div class="grid2"><div class="stat"><div class="n">2</div><div class="l">stages gained</div></div><div class="stat"><div class="n">96%</div><div class="l">potty success</div></div></div>
+            <div class="link">Skills · Journal ›</div>
+          </div>
+          <div class="tabs"><div class="tab"><span class="ic"></span>Today</div><div class="tab on"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Stats dashboard</h3>
+      <p>Counts, streaks, a success chart. Looks impressive and is the Phase 2 "progress analytics" item. Risk for MVP: numbers invite comparison and anxiety in week one, and the chart says "data" where a first-time owner wants "you're doing fine."</p>
+    </div>
+  </div>
+</div>
+
+<p class="opt-note">Click to select. Streaks are deliberately small in A: they motivate until a missed day, then they punish; the comeback mode (D-039) exists for that moment.</p>
+
+</body></html>

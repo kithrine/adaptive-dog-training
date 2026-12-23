@@ -26,6 +26,7 @@ Assess → Training Path → Daily Agenda → Session → Feedback → Coaching 
 | FR-002 | Users MUST be able to log in, log out, and reset their password by email. |
 | FR-003 | Users MUST be able to edit profile information (display name, email, notification preferences) and delete their account with all associated data. |
 | FR-004 | An account has exactly one dog in MVP. The data model MUST allow multiple dogs per account without migration (Phase 2). |
+| FR-005 | The questionnaire and the complete Training Path MUST be available before account creation via an anonymous session; creating the account MUST link that session so answers and the generated path are kept (D-066). |
 
 ### 3.2 Dog profile
 
@@ -91,6 +92,8 @@ Assess → Training Path → Daily Agenda → Session → Feedback → Coaching 
 | FR-070 | After a session the user MUST be able to submit: completed (yes / partially / no) and the skill's Tier 1 success question, whose form is defined by the framework's measurement type (D-033) and specified in `feedback-model.md`. |
 | FR-071 | Notes MUST be optional and free text. |
 | FR-075 | An optional difficulty tap (too hard / about right / too easy) MUST be available beside the rating. It MUST NOT alter the success value (D-038). |
+| FR-076 | A per-rep tally (success / miss) MUST be available on cue-skill exercise screens behind a remembered toggle that is off by default; when on, it pre-fills the Tier 1 answer with counted precision (D-061). |
+| FR-077 | When completion is Partly or No, the sheet MUST ask reps attempted (zero allowed) and, if above zero, reps that succeeded, and MUST present "what happened" with quick-reason chips and free text as the primary question (D-062). |
 | FR-072 | Required feedback MUST be submittable in under 30 seconds on a phone (two taps plus one rating). |
 | FR-073 | The AI MAY ask one follow-up question when the rating is low, the notes mention a problem, or the engine detects a signal (fatigue, fear, plateau) that notes could disambiguate. The user MUST be able to dismiss it. |
 | FR-074 | Free-text notes MUST be converted by the AI into structured signals (distraction type, severity, environment, owner-execution issue, health flag) before the engine consumes them (D-021). The raw note is stored; the engine never parses raw text. |
@@ -145,6 +148,7 @@ Assess → Training Path → Daily Agenda → Session → Feedback → Coaching 
 |---|---|
 | FR-140 | Users SHOULD be able to opt into a daily training reminder via web push at a chosen time. |
 | FR-141 | Users SHOULD receive a weekly summary (sessions completed, stages advanced, one coaching highlight). |
+| FR-142 | The install-to-home-screen prompt SHOULD appear after the first completed session's coaching card together with the reminder opt-in, with iOS-specific instructions (D-068). |
 
 ## 4. Non-functional requirements
 

@@ -254,3 +254,9 @@ Migrations seed `breeds`, `skill_groups`, `skills`, the first `engine_config_ver
 - `profiles.trial_started_at`, `profiles.trial_ends_at` (timestamptz): app-managed 14-day trial (FM-002). Set by the profile-creation trigger.
 - `trial_ledger` (pk `email_hash` text, `trial_started_at`): survives account purge so a re-created account within 90 days does not restart the trial (FM-003). Contains no reversible PII.
 - `getEntitlement(profile, subscription, now)` is the single derivation (FM-001); `subscriptions.status` gains `past_due` handling with `entitlement.graceDays`.
+
+## 9. Additions from Session 6
+
+- `profiles.tally_mode` (enum off, on; default off) for the remembered rep-tally toggle (D-061).
+- `profiles.is_anonymous` is Supabase's own flag; `dogs`, `assessments`, `skill_progress`, and `agendas` MAY belong to an anonymous user until the account is linked (D-066); the purge job removes anonymous users with no activity for 7 days.
+- `agenda_items.raw_answer` carries `{ attempts, successes, source: "tally" | "reported" }` for cue skills, and `reason_chips text[]` is added for Partly / No reasons (D-062).

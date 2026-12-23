@@ -59,3 +59,9 @@ The AI phrases; the engine decides. If the AI is unavailable, the same four part
 
 ---
 **Why**: The chat's PM role said the biggest product risk is whether people will log feedback at all, and that the right answer is a five-second required tier with depth layered on top. Reconciling that with the progression framework exposed that a star rating cannot drive an 80% threshold, so the rating is redefined here as a success proportion. Which input design wins is a Session 1 decision because it depends on how the engine weights banded versus counted data.
+
+## 6. Amendments (Session 6, D-061, D-062)
+
+- **Tally**: on cue-skill exercises, an opt-in rep tally (Came / Didn't) can capture successes and attempts live. The toggle is remembered per owner and off by default. When on, the Tier 1 question is pre-filled and the owner confirms or adjusts.
+- **Partly / No**: the sheet asks reps attempted (0 allowed) and, if above 0, reps that succeeded; "what happened?" becomes the main question with quick-reason chips (distracted, lost interest, ran out of time, too excited, scared of something; for No: no time, seemed unwell, too distracted to start, did not understand the exercise) plus free text. Chips map to skip reasons and note signals.
+- **Engine rule**: attempts ≥ `signals.minAttemptsForSignal` (default 3) produce a counted success signal regardless of the Yes / Partly / No label; fewer attempts are recorded as a skip with reason and the note is still interpreted. This supersedes the earlier "No produces no signal" wording.

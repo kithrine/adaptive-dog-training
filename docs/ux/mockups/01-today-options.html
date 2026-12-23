@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biscuit mockup: 01-today-options</title><style>body{font-family:-apple-system,"Segoe UI",Inter,sans-serif;background:#fafaf8;color:#222;margin:0;padding:24px}h2{font-size:22px;margin:0 0 6px}.subtitle{color:#666;font-size:14px;margin:0 0 12px;max-width:900px}.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.card{border:1px solid #e5e5e5;border-radius:16px;padding:12px;background:#fff;max-width:380px}.card-body h3{font-size:15px;margin:10px 0 4px}.card-body p{font-size:13px;color:#555;margin:0}</style></head><body>
+<style>
+  .phones { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
+  .phone { width: 320px; background: #F7F1E6; border: 10px solid #2B2622; border-radius: 36px; overflow: hidden; color: #2B2622; font-family: -apple-system, "Segoe UI", Inter, sans-serif; display: flex; flex-direction: column; height: 640px; }
+  .status { font-size: 11px; display: flex; justify-content: space-between; padding: 8px 18px 0; color: #7B7168; }
+  .hdr { padding: 10px 18px 6px; }
+  .hdr .hi { font-size: 20px; font-weight: 600; }
+  .hdr .sub { font-size: 12px; color: #7B7168; margin-top: 2px; }
+  .body { flex: 1; padding: 6px 14px; overflow: hidden; }
+  .routine { display: flex; gap: 6px; align-items: center; background: #EFE3CF; border-radius: 12px; padding: 8px 10px; font-size: 11px; margin-bottom: 10px; }
+  .routine .dot { width: 8px; height: 8px; border-radius: 50%; background: #D9B88C; }
+  .routine b { font-weight: 600; }
+  .sess { background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: #EFE3CF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+  .sess .t { flex: 1; }
+  .sess .name { font-size: 14px; font-weight: 600; }
+  .sess .meta { font-size: 11px; color: #7B7168; }
+  .pill { font-size: 11px; font-weight: 600; color: #fff; background: #C8613D; border-radius: 999px; padding: 5px 10px; }
+  .pill.ghost { background: transparent; color: #C8613D; border: 1px solid #C8613D; }
+  .hero { background: #FFFDF9; border: 1.5px solid #D9B88C; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+  .hero .lab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; }
+  .hero .name { font-size: 20px; font-weight: 700; margin: 4px 0 2px; }
+  .hero .meta { font-size: 12px; color: #7B7168; }
+  .hero .why { font-size: 12px; margin: 10px 0 12px; line-height: 1.4; padding: 8px 10px; background: #F3EAD9; border-radius: 10px; }
+  .hero .btn { display: block; text-align: center; background: #C8613D; color: #fff; font-weight: 600; font-size: 14px; border-radius: 12px; padding: 12px; }
+  .then { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; margin: 6px 0 6px 2px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #E8DFCF; font-size: 13px; }
+  .row .ck { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #B9AD9B; flex-shrink: 0; }
+  .row .ck.done { background: #7A9B76; border-color: #7A9B76; }
+  .row .t { flex: 1; }
+  .row .name { font-weight: 600; }
+  .row .meta { font-size: 11px; color: #7B7168; }
+  .row .min { font-size: 11px; color: #7B7168; }
+  .coach { font-size: 12px; line-height: 1.45; background: #F3EAD9; border-left: 3px solid #D9B88C; border-radius: 0 10px 10px 0; padding: 8px 10px; margin-bottom: 10px; }
+  .total { font-size: 11px; color: #7B7168; text-align: center; margin-top: 8px; }
+  .tabs { display: flex; border-top: 1px solid #E8DFCF; background: #FFFDF9; padding: 8px 0 14px; }
+  .tab { flex: 1; text-align: center; font-size: 10px; color: #7B7168; }
+  .tab.on { color: #C8613D; font-weight: 600; }
+  .tab .ic { display: block; width: 18px; height: 18px; margin: 0 auto 2px; border-radius: 6px; background: #E8DFCF; }
+  .tab.on .ic { background: #C8613D; }
+  .opt-note { font-size: 13px; color: #555; max-width: 320px; margin: 0 auto; }
+</style>
+
+<h2>Which Today screen feels right?</h2>
+<p class="subtitle">Same content on all three: Bailey (12 weeks), a potty routine strip, and three short sessions. The question is what the owner's eye lands on first. Palette is a first pass at the warm direction you chose.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Today for Bailey</div><div class="sub">Tue, Dec 22 · about 10 min</div></div>
+          <div class="body">
+            <div class="routine"><span class="dot"></span><span><b>Potty routine</b> · out every 90 min · next ~10:30</span></div>
+            <div class="sess"><div class="num">1</div><div class="t"><div class="name">Recall</div><div class="meta">Stage 2 · Mid indoor · 4 min</div></div><span class="pill">Start</span></div>
+            <div class="sess"><div class="num">2</div><div class="t"><div class="name">Sit</div><div class="meta">Getting started · 3 min</div></div><span class="pill ghost">Start</span></div>
+            <div class="sess"><div class="num">3</div><div class="t"><div class="name">Leash walking</div><div class="meta">Equipment comfort · 3 min</div></div><span class="pill ghost">Start</span></div>
+            <div class="total">Do them in any order. Tomorrow adapts to how today goes.</div>
+          </div>
+          <div class="tabs"><div class="tab on"><span class="ic"></span>Today</div><div class="tab"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Ordered list</h3>
+      <p>Every session is a card with its own Start. Flat, scannable, nothing dominates. Risk: three equal cards and the owner still asks "which first?"</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Today for Bailey</div><div class="sub">Tue, Dec 22 · about 10 min</div></div>
+          <div class="body">
+            <div class="routine"><span class="dot"></span><span><b>Potty routine</b> · out every 90 min · next ~10:30</span></div>
+            <div class="hero">
+              <div class="lab">Next up</div>
+              <div class="name">Recall</div>
+              <div class="meta">Stage 2 · Mid indoor · 4 min · 10 reps</div>
+              <div class="why">Bailey hit 85% yesterday, so we add a little distance today.</div>
+              <div class="btn">Start session</div>
+            </div>
+            <div class="then">Then</div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Sit</div><div class="meta">Getting started</div></div><div class="min">3 min</div></div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Leash walking</div><div class="meta">Equipment comfort</div></div><div class="min">3 min</div></div>
+          </div>
+          <div class="tabs"><div class="tab on"><span class="ic"></span>Today</div><div class="tab"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Next up, then the rest</h3>
+      <p>One big card answers "what do I do right now" with the engine's reason under it; the rest wait below. Recommended: one tap into action, and the "why" is visible without a dashboard.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Today for Bailey</div><div class="sub">Tue, Dec 22 · about 10 min</div></div>
+          <div class="body">
+            <div class="coach">Yesterday's recall was strong. Today we add distance and keep sit easy. Potty: out every 90 min.</div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Recall</div><div class="meta">Stage 2 · Mid indoor</div></div><div class="min">4 min</div></div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Sit</div><div class="meta">Getting started</div></div><div class="min">3 min</div></div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Leash walking</div><div class="meta">Equipment comfort</div></div><div class="min">3 min</div></div>
+            <div class="row"><div class="ck done"></div><div class="t"><div class="name">Potty routine</div><div class="meta">Out every 90 min</div></div><div class="min">all day</div></div>
+            <div class="total">Tap a row to start.</div>
+          </div>
+          <div class="tabs"><div class="tab on"><span class="ic"></span>Today</div><div class="tab"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Coach note + checklist</h3>
+      <p>Leads with a one-line coaching note, then a minimal checklist. Calmest and most compact; the routine strip becomes a row. Risk: rows are small tap targets with a leash in one hand.</p>
+    </div>
+  </div>
+</div>
+
+<p class="opt-note">Click a card to select it, then tell me in the terminal what you'd change. Mixing is fine (e.g., B's hero with C's coach note).</p>
+
+</body></html>

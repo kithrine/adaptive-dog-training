@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biscuit mockup: 02-today-v2-chosen</title><style>body{font-family:-apple-system,"Segoe UI",Inter,sans-serif;background:#fafaf8;color:#222;margin:0;padding:24px}h2{font-size:22px;margin:0 0 6px}.subtitle{color:#666;font-size:14px;margin:0 0 12px;max-width:900px}.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.card{border:1px solid #e5e5e5;border-radius:16px;padding:12px;background:#fff;max-width:380px}.card-body h3{font-size:15px;margin:10px 0 4px}.card-body p{font-size:13px;color:#555;margin:0}</style></head><body>
+<style>
+  .phones { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
+  .phone { width: 320px; background: #F7F1E6; border: 10px solid #2B2622; border-radius: 36px; overflow: hidden; color: #2B2622; font-family: -apple-system, "Segoe UI", Inter, sans-serif; display: flex; flex-direction: column; height: 660px; }
+  .status { font-size: 11px; display: flex; justify-content: space-between; padding: 8px 18px 0; color: #7B7168; }
+  .hdr { padding: 10px 18px 6px; }
+  .hdr .hi { font-size: 20px; font-weight: 600; }
+  .hdr .sub { font-size: 12px; color: #7B7168; margin-top: 2px; }
+  .body { flex: 1; padding: 6px 14px; overflow: hidden; }
+  .coach { font-size: 12.5px; line-height: 1.45; background: #F3EAD9; border-left: 3px solid #D9B88C; border-radius: 0 10px 10px 0; padding: 9px 11px; margin-bottom: 10px; }
+  .coach .who { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; display: block; margin-bottom: 2px; }
+  .routine { display: flex; gap: 6px; align-items: center; background: #EFE3CF; border-radius: 12px; padding: 8px 10px; font-size: 11px; margin-bottom: 10px; }
+  .routine .dot { width: 8px; height: 8px; border-radius: 50%; background: #D9B88C; }
+  .routine b { font-weight: 600; }
+  .hero { background: #FFFDF9; border: 1.5px solid #D9B88C; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+  .hero .lab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; }
+  .hero .name { font-size: 20px; font-weight: 700; margin: 4px 0 2px; }
+  .hero .meta { font-size: 12px; color: #7B7168; }
+  .hero .why { font-size: 12px; margin: 10px 0 12px; line-height: 1.4; padding: 8px 10px; background: #F3EAD9; border-radius: 10px; }
+  .hero .btn { display: block; text-align: center; background: #C8613D; color: #fff; font-weight: 600; font-size: 14px; border-radius: 12px; padding: 12px; margin-top: 12px; }
+  .then { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; margin: 6px 0 6px 2px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #E8DFCF; font-size: 13px; }
+  .row .ck { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #B9AD9B; flex-shrink: 0; }
+  .row .t { flex: 1; }
+  .row .name { font-weight: 600; }
+  .row .meta { font-size: 11px; color: #7B7168; }
+  .row .min { font-size: 11px; color: #7B7168; }
+  .tabs { display: flex; border-top: 1px solid #E8DFCF; background: #FFFDF9; padding: 8px 0 14px; }
+  .tab { flex: 1; text-align: center; font-size: 10px; color: #7B7168; }
+  .tab.on { color: #C8613D; font-weight: 600; }
+  .tab .ic { display: block; width: 18px; height: 18px; margin: 0 auto 2px; border-radius: 6px; background: #E8DFCF; }
+  .tab.on .ic { background: #C8613D; }
+  .opt-note { font-size: 13px; color: #555; max-width: 360px; margin: 0 auto; }
+</style>
+
+<h2>Today screen, v2: coach note + Next up</h2>
+<p class="subtitle">Both keep C's day-level coaching note on top and B's Next up card with Start. The difference is whether the Next up card also carries its own one-line reason.</p>
+
+<div class="cards">
+  <div class="card" data-choice="v2a">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Today for Bailey</div><div class="sub">Tue, Dec 22 · about 10 min</div></div>
+          <div class="body">
+            <div class="coach"><span class="who">From your coach</span>Yesterday's recall was strong, so today we add a little distance and keep sit easy. Potty stays on the 90-minute schedule.</div>
+            <div class="routine"><span class="dot"></span><span><b>Potty routine</b> · out every 90 min · next ~10:30</span></div>
+            <div class="hero">
+              <div class="lab">Next up</div>
+              <div class="name">Recall</div>
+              <div class="meta">Stage 2 · Mid indoor · 4 min · 10 reps</div>
+              <div class="btn">Start session</div>
+            </div>
+            <div class="then">Then</div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Sit</div><div class="meta">Getting started</div></div><div class="min">3 min</div></div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Leash walking</div><div class="meta">Equipment comfort</div></div><div class="min">3 min</div></div>
+          </div>
+          <div class="tabs"><div class="tab on"><span class="ic"></span>Today</div><div class="tab"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>v2-A · One note for the day</h3>
+      <p>The coach note explains the whole day; the Next up card is purely actionable. Less text, no repetition. Recommended.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="v2b">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="hdr"><div class="hi">Today for Bailey</div><div class="sub">Tue, Dec 22 · about 10 min</div></div>
+          <div class="body">
+            <div class="coach"><span class="who">From your coach</span>Strong recall yesterday. Today: a little more distance, and we keep sit easy.</div>
+            <div class="routine"><span class="dot"></span><span><b>Potty routine</b> · out every 90 min · next ~10:30</span></div>
+            <div class="hero">
+              <div class="lab">Next up</div>
+              <div class="name">Recall</div>
+              <div class="meta">Stage 2 · Mid indoor · 4 min · 10 reps</div>
+              <div class="why">Going from 5 ft to 10 ft today. Same quiet room, same reward every time.</div>
+              <div class="btn">Start session</div>
+            </div>
+            <div class="then">Then</div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Sit</div><div class="meta">Getting started</div></div><div class="min">3 min</div></div>
+            <div class="row"><div class="ck"></div><div class="t"><div class="name">Leash walking</div><div class="meta">Equipment comfort</div></div><div class="min">3 min</div></div>
+          </div>
+          <div class="tabs"><div class="tab on"><span class="ic"></span>Today</div><div class="tab"><span class="ic"></span>Progress</div><div class="tab"><span class="ic"></span>Bailey</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>v2-B · Day note + session reason</h3>
+      <p>The day note stays short and the Next up card adds a concrete, session-level line (what changed in the exercise). More guidance, slightly more to read before the button.</p>
+    </div>
+  </div>
+</div>
+
+<p class="opt-note">Click one, or tell me in the terminal. After this, the next screen is the exercise view itself (what the owner reads mid-session).</p>
+
+</body></html>

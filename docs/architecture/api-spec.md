@@ -105,3 +105,9 @@ Status: written (Session 4). Owner: engineering. Rule IDs: `API-`. Transport: Ne
 
 ---
 **Why**: The contract is written per operation rather than per HTTP route because the app uses server actions for most UI work and route handlers only where a browser is not the caller or a stream is needed. Idempotency keys on every retryable mutation are what make the offline feedback queue (ARC-021) safe. The Tier 1 answer union mirrors D-033 so the client cannot submit a rating shape the framework did not ask for.
+
+## 11. Amendments (Session 6)
+
+- `submitFeedback` payload adds `attempts?: number`, `successes?: number` (used when `completed` is `partial` or `no`), `reasonChips?: string[]`, and `tallySource?: "tally" | "reported"`. `Tier1Answer.cue_progression` is unchanged (`successes`, `attempts`).
+- `updateProfile` accepts `tallyMode: "off" | "on"` (remembered toggle, D-061).
+- Onboarding operations accept an anonymous Supabase session; `completeOnboarding` runs for anonymous users and `linkAccount` (email + password or Google) converts the session without rerunning the engine (D-066).

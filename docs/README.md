@@ -35,7 +35,13 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | architecture | `tech-stack.md` — stack table, rules, env vars, exclusions | written (Session 4) |
 | architecture | `api-spec.md` — operations, payloads, crons, admin, idempotency | written (Session 4) |
 | architecture | `security-and-privacy.md` — RLS, secrets, AI controls, advice safety, privacy, launch checklist | written (Session 4) |
-| ux | `ux-spec.md`, `user-flows.md`, `wireframe-spec.md`, `wireframes-layouts.md`, `visual-design-reference.md`, `content-and-tone.md` | planned (Session 6) |
+| ux | `ux-spec.md` — principles, IA, screen inventory, states, accessibility, events | written (Session 6) |
+| ux | `user-flows.md` — first run, daily loop, feedback, activation, comeback, escalation, paywall | written (Session 6) |
+| ux | `wireframe-spec.md` — per-screen regions, components, data sources, behaviors | written (Session 6) |
+| ux | `wireframes-layouts.md` — chosen layouts, grid, responsive rules, links to `mockups/` | written (Session 6) |
+| ux | `visual-design-reference.md` — tokens, type, color, components, dark mode, shadcn mapping | written (Session 6) |
+| ux | `content-and-tone.md` — voice, vocabulary, coaching templates, microcopy, banned terms | written (Session 6) |
+| ux | `mockups/*.html` — standalone wireframes from the Session 6 brainstorm | written (Session 6) |
 | stories | `epics.md`, `epic-NN-*.md` | planned (Session 7) |
 | ops | `deployment.md`, `environments-and-config.md`, `observability.md`, `testing-strategy.md`, `runbook.md` | planned (Session 8) |
 | root | `AGENTS.md`, `RULES.md`, `CLAUDE.md` | planned (Session 9) |

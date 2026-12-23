@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biscuit mockup: 03-exercise-options</title><style>body{font-family:-apple-system,"Segoe UI",Inter,sans-serif;background:#fafaf8;color:#222;margin:0;padding:24px}h2{font-size:22px;margin:0 0 6px}.subtitle{color:#666;font-size:14px;margin:0 0 12px;max-width:900px}.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.card{border:1px solid #e5e5e5;border-radius:16px;padding:12px;background:#fff;max-width:380px}.card-body h3{font-size:15px;margin:10px 0 4px}.card-body p{font-size:13px;color:#555;margin:0}</style></head><body>
+<style>
+  .phones { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
+  .phone { width: 320px; background: #F7F1E6; border: 10px solid #2B2622; border-radius: 36px; overflow: hidden; color: #2B2622; font-family: -apple-system, "Segoe UI", Inter, sans-serif; display: flex; flex-direction: column; height: 660px; }
+  .status { font-size: 11px; display: flex; justify-content: space-between; padding: 8px 18px 0; color: #7B7168; }
+  .top { display: flex; align-items: center; gap: 8px; padding: 8px 14px 4px; font-size: 12px; color: #7B7168; }
+  .top .back { width: 22px; height: 22px; border-radius: 50%; background: #EFE3CF; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+  .ttl { padding: 0 16px; }
+  .ttl .name { font-size: 20px; font-weight: 700; }
+  .ttl .meta { font-size: 11px; color: #7B7168; margin-top: 2px; }
+  .params { display: flex; gap: 6px; padding: 10px 14px 6px; }
+  .param { flex: 1; background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 10px; padding: 6px 8px; text-align: center; }
+  .param .v { font-size: 15px; font-weight: 700; }
+  .param .k { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: #7B7168; }
+  .body { flex: 1; padding: 4px 14px; overflow: hidden; font-size: 12px; line-height: 1.45; }
+  .sec { margin-bottom: 8px; }
+  .sec h5 { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #7B7168; margin: 0 0 3px; font-weight: 600; }
+  .sec p, .sec li { margin: 0 0 2px; }
+  .sec ol, .sec ul { margin: 0; padding-left: 16px; }
+  .chk { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .chk .b { width: 14px; height: 14px; border: 1.5px solid #B9AD9B; border-radius: 4px; flex-shrink: 0; }
+  .chk .b.on { background: #7A9B76; border-color: #7A9B76; }
+  .cta { margin: 6px 14px 14px; background: #C8613D; color: #fff; font-weight: 600; font-size: 14px; text-align: center; border-radius: 12px; padding: 12px; }
+  .cta.ghost { background: transparent; color: #C8613D; border: 1px solid #C8613D; margin-top: 0; }
+  .foot { font-size: 10px; color: #7B7168; text-align: center; padding: 0 14px 10px; }
+  .stepcard { background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 16px; padding: 14px; margin: 6px 0 10px; }
+  .stepcard .n { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; }
+  .stepcard .s { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 4px 0 8px; }
+  .stepcard .tip { font-size: 11px; color: #7B7168; }
+  .dots { display: flex; gap: 4px; justify-content: center; margin: 6px 0; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #E8DFCF; display: block; }
+  .dots i.on { background: #C8613D; }
+  .nav2 { display: flex; gap: 8px; margin: 0 0 8px; }
+  .nav2 div { flex: 1; text-align: center; border: 1px solid #D9B88C; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 600; color: #7B7168; }
+  .nav2 div.on { background: #D9B88C; color: #2B2622; }
+  .tally { background: #FFFDF9; border: 1.5px solid #D9B88C; border-radius: 16px; padding: 10px 12px; margin-top: 6px; }
+  .tally .h { display: flex; justify-content: space-between; font-size: 11px; color: #7B7168; }
+  .tally .big { font-size: 26px; font-weight: 700; margin: 2px 0 6px; }
+  .tally .big small { font-size: 12px; color: #7B7168; font-weight: 500; }
+  .tally .btns { display: flex; gap: 8px; }
+  .tally .btns div { flex: 1; text-align: center; border-radius: 12px; padding: 12px 0; font-weight: 700; font-size: 14px; }
+  .got { background: #7A9B76; color: #fff; }
+  .miss { background: #EFE3CF; color: #2B2622; }
+  .pips { display: flex; gap: 3px; margin-top: 6px; }
+  .pips i { flex: 1; height: 6px; border-radius: 3px; background: #E8DFCF; display: block; }
+  .pips i.g { background: #7A9B76; }
+  .pips i.m { background: #D6A693; }
+  .acc { background: #FFFDF9; border: 1px solid #E8DFCF; border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .acc span:last-child { color: #7B7168; font-size: 11px; }
+  .timer { text-align: center; font-size: 11px; color: #7B7168; margin: 4px 0; }
+  .opt-note { font-size: 13px; color: #555; max-width: 340px; margin: 0 auto; }
+</style>
+
+<h2>The exercise screen: what the owner reads mid-session</h2>
+<p class="subtitle">Same exercise on all three (Recall, Stage 2, 10 ft, 10 reps, 4 min). Every exercise carries its seven parts (why, setup, steps, reps, success, mistakes, troubleshooting). The question is how they are laid out for someone standing in a kitchen with treats in one hand.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="top"><span class="back">‹</span> Today · Session 1 of 3</div>
+          <div class="ttl"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · about 4 min</div></div>
+          <div class="params"><div class="param"><div class="v">10 ft</div><div class="k">distance</div></div><div class="param"><div class="v">10</div><div class="k">reps</div></div><div class="param"><div class="v">None</div><div class="k">distraction</div></div></div>
+          <div class="body">
+            <div class="sec"><h5>Why</h5><p>Bailey learns the word still works from farther away.</p></div>
+            <div class="sec"><h5>Setup</h5><div class="chk"><span class="b on"></span>Quiet room</div><div class="chk"><span class="b on"></span>10 small treats in your pouch</div><div class="chk"><span class="b"></span>Bailey awake, not just fed</div></div>
+            <div class="sec"><h5>Steps</h5><ol><li>Stand about 10 ft from Bailey.</li><li>Say "Bailey", then "come", once, happy voice.</li><li>When he reaches you, mark and treat at your body.</li><li>Release, let him wander. Repeat 10×.</li><li>End with one easy rep from 2 ft.</li></ol></div>
+            <div class="sec"><h5>Success</h5><p>Arrives within ~3 s on the first cue, 8 of 10.</p></div>
+            <div class="sec"><h5>Common mistakes · Trouble? ▾</h5></div>
+          </div>
+          <div class="cta">Finish session</div>
+          <div class="foot">Stop if Bailey seems scared, in pain, or growls.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · One scroll</h3>
+      <p>Everything on one page, parameters pinned at the top, setup as a checklist, Finish fixed at the bottom. Fastest to build. Risk: step text is small and you scroll with treat fingers.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="top"><span class="back">‹</span> Today · Session 1 of 3</div>
+          <div class="ttl"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · about 4 min</div></div>
+          <div class="params"><div class="param"><div class="v">10 ft</div><div class="k">distance</div></div><div class="param"><div class="v">10</div><div class="k">reps</div></div><div class="param"><div class="v">None</div><div class="k">distraction</div></div></div>
+          <div class="body">
+            <div class="nav2"><div>Setup</div><div class="on">Do it</div><div>Trouble?</div></div>
+            <div class="stepcard"><div class="n">Each rep</div><div class="s">Stand about 10 ft away. Say "Bailey", then "come" once, in a happy voice. When he reaches you, mark and treat at your body.</div><div class="tip">Say the cue once. Don't step toward him.</div></div>
+            <div class="tally">
+              <div class="h"><span>Rep tally</span><span>7 of 10</span></div>
+              <div class="big">6 <small>came · 1 missed</small></div>
+              <div class="btns"><div class="got">Came</div><div class="miss">Didn't</div></div>
+              <div class="pips"><i class="g"></i><i class="g"></i><i class="m"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="timer">2:40 elapsed · end on an easy rep from 2 ft</div>
+          </div>
+          <div class="cta">Finish session</div>
+          <div class="foot">Stop if Bailey seems scared, in pain, or growls.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Do-it view with a rep tally</h3>
+      <p>Setup and troubleshooting live in tabs; the main view is one big instruction card plus two thumb-sized buttons, Came / Didn't, per rep. The tally pre-fills the "out of 10" feedback with counted precision, so Tier 1 becomes zero taps. Recommended: it turns the feedback problem into a by-product of training.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c">
+    <div class="card-image">
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="top"><span class="back">‹</span> Today · Session 1 of 3</div>
+          <div class="ttl"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · about 4 min</div></div>
+          <div class="params"><div class="param"><div class="v">10 ft</div><div class="k">distance</div></div><div class="param"><div class="v">10</div><div class="k">reps</div></div><div class="param"><div class="v">None</div><div class="k">distraction</div></div></div>
+          <div class="body">
+            <div class="stepcard"><div class="n">Step 2 of 5</div><div class="s">Say "Bailey", then your recall word, once, in a happy voice.</div><div class="tip">If he doesn't look up, wait. Don't repeat it.</div></div>
+            <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="nav2"><div>‹ Back</div><div class="on">Next ›</div></div>
+            <div class="acc"><span>Why this matters</span><span>▾</span></div>
+            <div class="acc"><span>Setup checklist</span><span>3 of 3 ✓</span></div>
+            <div class="acc"><span>Common mistakes</span><span>▾</span></div>
+            <div class="acc"><span>If Bailey struggles</span><span>▾</span></div>
+          </div>
+          <div class="cta ghost">Finish session</div>
+          <div class="foot">Stop if Bailey seems scared, in pain, or growls.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Step-by-step stepper</h3>
+      <p>One instruction at a time with Back/Next, the other parts in collapsible rows. Very clear for a first-timer the first time. Risk: by rep three nobody wants to page through five steps again; it fits "learn the exercise" better than "run the exercise".</p>
+    </div>
+  </div>
+</div>
+
+<p class="opt-note">Click to select. The rep tally in B is the one real product idea here: it would make counted feedback automatic for cue skills. Tell me if that feels like too much to tap mid-session.</p>
+
+</body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biscuit mockup: 04-feedback-sheet-states</title><style>body{font-family:-apple-system,"Segoe UI",Inter,sans-serif;background:#fafaf8;color:#222;margin:0;padding:24px}h2{font-size:22px;margin:0 0 6px}.subtitle{color:#666;font-size:14px;margin:0 0 12px;max-width:900px}.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.card{border:1px solid #e5e5e5;border-radius:16px;padding:12px;background:#fff;max-width:380px}.card-body h3{font-size:15px;margin:10px 0 4px}.card-body p{font-size:13px;color:#555;margin:0}</style></head><body>
+<style>
+  .phones { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
+  .phone { width: 300px; background: #F7F1E6; border: 10px solid #2B2622; border-radius: 36px; overflow: hidden; color: #2B2622; font-family: -apple-system, "Segoe UI", Inter, sans-serif; display: flex; flex-direction: column; height: 640px; position: relative; }
+  .status { font-size: 11px; display: flex; justify-content: space-between; padding: 8px 18px 0; color: #7B7168; }
+  .dim { position: absolute; inset: 0; background: rgba(43,38,34,.35); }
+  .bg { padding: 10px 16px; opacity: .9; }
+  .bg .name { font-size: 18px; font-weight: 700; }
+  .bg .meta { font-size: 11px; color: #7B7168; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #FFFDF9; border-radius: 22px 22px 0 0; padding: 10px 16px 18px; box-shadow: 0 -8px 30px rgba(0,0,0,.15); }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: #E8DFCF; margin: 0 auto 10px; }
+  .q { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .lab { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; margin: 10px 0 6px; }
+  .seg { display: flex; gap: 6px; }
+  .seg div { flex: 1; text-align: center; border: 1px solid #D9B88C; border-radius: 10px; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #7B7168; }
+  .seg div.on { background: #D9B88C; color: #2B2622; }
+  .nums { display: flex; gap: 4px; }
+  .nums div { flex: 1; text-align: center; border: 1px solid #E8DFCF; border-radius: 8px; padding: 9px 0; font-size: 13px; font-weight: 600; }
+  .nums div.on { background: #7A9B76; color: #fff; border-color: #7A9B76; }
+  .pre { font-size: 12px; background: #F3EAD9; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .pre b { font-size: 16px; }
+  .pre span.edit { color: #C8613D; font-weight: 600; font-size: 11px; }
+  .chips { display: flex; gap: 6px; }
+  .chip { flex: 1; text-align: center; border: 1px solid #E8DFCF; border-radius: 999px; padding: 7px 0; font-size: 11px; color: #7B7168; }
+  .chip.on { border-color: #C8613D; color: #C8613D; font-weight: 600; }
+  .notes { border: 1px dashed #D9B88C; border-radius: 10px; padding: 8px 10px; font-size: 11px; color: #7B7168; margin-top: 8px; }
+  .btn { display: block; text-align: center; background: #C8613D; color: #fff; font-weight: 600; font-size: 14px; border-radius: 12px; padding: 12px; margin-top: 12px; }
+  .coach { background: #F3EAD9; border-left: 3px solid #D9B88C; border-radius: 0 10px 10px 0; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
+  .coach .who { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7B7168; font-weight: 600; display: block; margin-bottom: 4px; }
+  .coach p { margin: 0 0 6px; }
+  .coach .cursor { display: inline-block; width: 2px; height: 12px; background: #C8613D; vertical-align: text-bottom; }
+  .ask { margin-top: 10px; font-size: 12px; font-weight: 600; }
+  .ghost { display: block; text-align: center; color: #C8613D; border: 1px solid #C8613D; font-weight: 600; font-size: 13px; border-radius: 12px; padding: 10px; margin-top: 10px; }
+  .cap { text-align: center; font-size: 12px; color: #555; margin-top: 6px; }
+  .opt-note { font-size: 13px; color: #555; max-width: 380px; margin: 0 auto; }
+</style>
+
+<h2>The feedback sheet: three states, one surface</h2>
+<p class="subtitle">"Finish session" slides this up over the exercise. State 1 or 2 depending on the tally toggle; state 3 replaces the form with the streamed coaching card. Two taps plus one answer, under 30 seconds.</p>
+
+<div class="phones">
+  <div>
+    <div class="phone">
+      <div class="status"><span>9:46</span><span>●●●</span></div>
+      <div class="bg"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · 10 ft · 10 reps</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="q">How did it go?</div>
+        <div class="lab">Did you finish?</div>
+        <div class="seg"><div class="on">Yes</div><div>Partly</div><div>No</div></div>
+        <div class="lab">Out of 10 tries, how many times did Bailey come?</div>
+        <div class="nums"><div>5</div><div>6</div><div>7</div><div class="on">8</div><div>9</div><div>10</div></div>
+        <div class="lab">How did it feel?</div>
+        <div class="chips"><div class="chip">Too hard</div><div class="chip on">About right</div><div class="chip">Too easy</div></div>
+        <div class="notes">Anything to add? (optional) e.g. "got distracted by the cat"</div>
+        <div class="btn">Done</div>
+      </div>
+    </div>
+    <div class="cap">1 · Report after (tally off, default)</div>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="status"><span>9:46</span><span>●●●</span></div>
+      <div class="bg"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · 10 ft · 10 reps</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="q">How did it go?</div>
+        <div class="lab">Did you finish?</div>
+        <div class="seg"><div class="on">Yes</div><div>Partly</div><div>No</div></div>
+        <div class="lab">From your tally</div>
+        <div class="pre"><span><b>8</b> of 10 came</span><span class="edit">Adjust</span></div>
+        <div class="lab">How did it feel?</div>
+        <div class="chips"><div class="chip">Too hard</div><div class="chip on">About right</div><div class="chip">Too easy</div></div>
+        <div class="notes">Anything to add? (optional)</div>
+        <div class="btn">Done</div>
+      </div>
+    </div>
+    <div class="cap">2 · Tally was on (pre-filled, one tap to confirm)</div>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="status"><span>9:46</span><span>●●●</span></div>
+      <div class="bg"><div class="name">Recall · Mid indoor</div><div class="meta">Stage 2 · 10 ft · 10 reps</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="coach">
+          <span class="who">From your coach</span>
+          <p>8 of 10 at 10 feet. That's solid for the second day at this distance.</p>
+          <p>The two misses were probably him checking the room first. Totally normal at 12 weeks.</p>
+          <p>One more session like this and we'll try a different room tomorrow<span class="cursor"></span></p>
+        </div>
+        <div class="ask">Quick one: did he come right away, or hesitate?</div>
+        <div class="chips"><div class="chip">Right away</div><div class="chip">Hesitated</div><div class="chip">Mixed</div></div>
+        <div class="ghost">Back to Today</div>
+      </div>
+    </div>
+    <div class="cap">3 · Coaching streams in; optional one-question follow-up</div>
+  </div>
+</div>
+
+<p class="opt-note">Does this flow feel right? The one thing to test for real: whether "Partly" needs its own question ("how many reps did you get through?") or whether the count alone is enough.</p>
+
+</body></html>
