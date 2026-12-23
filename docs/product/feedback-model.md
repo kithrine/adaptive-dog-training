@@ -14,7 +14,7 @@ Feedback must be fast enough that every user submits it after every session, and
 | 2 Optional notes | Engaged users | Same screen, after Tier 1 | Free text, one field, placeholder prompts ("What was hard? What distracted them?") |
 | 3 Adaptive follow-up | AI, when useful | After Tier 1 (and Tier 2 if provided) | At most one question, dismissible. Triggered by a low rating, a problem mentioned in notes, or an engine signal needing disambiguation. Answer is structured (chips) where possible. |
 
-Timing target: Tier 1 under 30 seconds on a phone (FR-072). Tier 3 MUST NOT appear on every session; the engine MUST have a reason (`../architecture/adaptive-engine-spec.md` defines the triggers).
+Timing target: Tier 1 under 30 seconds on a phone (FR-072). Tier 3 MUST NOT appear on every session; the engine MUST have a reason (`../../packages/core/docs/adaptive-engine-spec.md` defines the triggers).
 
 ## 3. The success rating
 
@@ -29,9 +29,9 @@ The original framework thresholds are written in success-rate terms (for example
 | `management_count` | potty, jumping, barking | The skill's own count: "Accidents today?", "Jumps per greeting?", "Attention barks today?" | framework score function over count vs baseline/target, precision `counted` |
 | `exposure_checklist` | socialization | "How did {dog} react?" relaxed / neutral / worried / fearful | 1.0 / 0.75 / 0.3 / 0.0; `fearful` also raises a fear signal |
 
-The stored value is always a success proportion (0–1) with a `precision` flag so the engine can weight banded data below counted data (`../architecture/engine-config.md` `signals.bandedWeight`). "Completed: no" MUST NOT produce a success value; it is a skip signal with a reason.
+The stored value is always a success proportion (0–1) with a `precision` flag so the engine can weight banded data below counted data (`../../packages/core/docs/engine-config.md` `signals.bandedWeight`). "Completed: no" MUST NOT produce a success value; it is a skip signal with a reason.
 
-An optional **difficulty tap** (too hard / about right / too easy) sits beside the rating (D-038). It never changes the success value; it adjusts the active D within the stage and can shorten the advance window (`../architecture/adaptive-engine-spec.md` ENG-053).
+An optional **difficulty tap** (too hard / about right / too easy) sits beside the rating (D-038). It never changes the success value; it adjusts the active D within the stage and can shorten the advance window (`../../packages/core/docs/adaptive-engine-spec.md` ENG-053).
 
 ## 4. Signals produced per session
 
@@ -44,7 +44,7 @@ An optional **difficulty tap** (too hard / about right / too easy) sits beside t
 | structured note signals | AI interpretation of Tier 2 (FR-074): distraction type, severity, environment, owner-execution issue, health flag, fear/stress indicator | Secondary adaptation signals, coaching guidance lookup |
 | follow-up answer | Tier 3 | Same as note signals, higher confidence |
 
-Environment count feeds the confidence score (`priority-engine.md` §4); in MVP, environment is taken from the exercise's planned environment plus any note or follow-up signal. Latency (response speed) is weighted to zero in MVP config (D-034) because no reliable signal measures it; the term stays in the formula for when one exists.
+Environment count feeds the confidence score (`../../packages/core/docs/priority-engine.md` §4); in MVP, environment is taken from the exercise's planned environment plus any note or follow-up signal. Latency (response speed) is weighted to zero in MVP config (D-034) because no reliable signal measures it; the term stays in the formula for when one exists.
 
 ## 5. Coaching response contract
 

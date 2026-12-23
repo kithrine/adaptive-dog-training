@@ -1,6 +1,6 @@
 # System Architecture
 
-Status: written (Session 4). Owner: engineering. Decisions: D-020, D-026, D-027, D-048 to D-051. Rule IDs: `ARC-`. Companion docs: `tech-stack.md` (what), `api-spec.md` (interfaces), `data-model.md` (storage), `adaptive-engine-spec.md` (decisions), `ai-orchestration.md` (language), `security-and-privacy.md`.
+Status: written (Session 4). Owner: engineering. Decisions: D-020, D-026, D-027, D-048 to D-051. Rule IDs: `ARC-`. Companion docs: `tech-stack.md` (what), `api-spec.md` (interfaces), `data-model.md` (storage), `../../packages/core/docs/adaptive-engine-spec.md` (decisions), `../../packages/core/docs/ai-orchestration.md` (language), `security-and-privacy.md`.
 
 ## 1. Shape
 
@@ -39,31 +39,42 @@ Biscuit is a single Next.js application deployed on Vercel, backed by Supabase (
 | ARC-004 | The default Node.js runtime (Fluid Compute) is used for every route; the Edge runtime is not used. |
 | ARC-005 | Long or fan-out work (nightly agenda generation, purge) runs in Vercel Cron route handlers with a cursor so a run can resume within the function timeout; Vercel Queues are a Phase 2 option when fan-out exceeds what a cron loop handles. |
 
-## 2. Source layout (D-049)
+## 2. Source layout (D-056, supersedes D-049)
+
+One private pnpm workspace is the source of truth; a GitHub Action mirrors an allowlisted subset to the public showcase repository. The engine, prompts, private specs, and curriculum never leave the private repo.
 
 ```
-src/
-  app/                      # routes (App Router)
+apps/web/                   # Next.js app — PUBLIC (mirrored)
+  src/app/                  # routes (App Router)
     (marketing)/            # landing, pricing
     (auth)/                 # sign in, sign up, reset
     (app)/                  # authenticated: today, exercise, feedback, progress, goals, settings
     admin/                  # admin-only: frameworks, config, users (read-only)
     api/                    # route handlers: cron, webhooks, streams, admin api
-  engine/                   # pure: signals, gates, progression, confidence, priority, selection, exercises, agenda, reasons
-    __fixtures__/           # fixture dogs, frameworks, configs, expected outputs
-  ai/                       # jobs, prompts/<job>/vN.md, schemas, post-checks, budgets, fallbacks
-  db/                       # supabase clients (browser, server, service), typed queries, engine-writes, rebuild
-  billing/                  # stripe client, checkout, portal, webhook handlers, entitlement
-  frameworks/               # framework schema (zod), validation, seed v0 documents
-  config/                   # engine config schema (zod), engine.default.json
-  components/               # ui (shadcn), app components
-  lib/                      # utils, dates/timezones, units
-  pwa/                      # service worker (serwist), push registration, offline queue
-supabase/
-  migrations/               # SQL migrations
-  seed.sql
-docs/                       # this folder
+  src/db/                   # supabase clients (browser, server, service), typed queries, engine-writes, rebuild
+  src/billing/              # stripe client, checkout, portal, webhook handlers, entitlement
+  src/components/           # ui (shadcn), app components
+  src/lib/                  # utils, dates/timezones, units
+  src/pwa/                  # service worker (serwist), push registration, offline queue
+  src/config/env.ts         # environment variable schema
+  supabase/migrations/      # SQL migrations (schema + catalog seeds only; never framework bodies)
+packages/core/              # @biscuit/core — PRIVATE (never mirrored)
+  src/engine/               # pure: signals, gates, progression, confidence, priority, selection, exercises, agenda, reasons
+  src/frameworks/           # framework schema (zod), validation, import helpers
+  src/config/               # engine config schema (zod), engine.default.json
+  src/ai/                   # jobs, prompts/<job>/vN.md, schemas, post-checks, budgets, fallbacks
+  src/__fixtures__/         # synthetic dogs, frameworks, configs, expected outputs (not the curriculum)
+  docs/                     # private specs: engine, config, priority, progression, framework schema, AI, frameworks
+content/                    # GITIGNORED everywhere: research notes, framework JSON, DB exports (D-058)
+docs/                       # public docs (this folder)
+.github/workflows/mirror-public.yml
 ```
+
+| ID | Rule |
+|---|---|
+| ARC-006 | `apps/web` imports the engine only as `@biscuit/core` (workspace package). It MUST NOT contain engine logic, prompts, or framework content. |
+| ARC-007 | The mirror workflow copies an explicit allowlist (`README.md`, `LICENSE`, `.gitignore`, `.gitattributes`, `docs`, `apps/web`, root `package.json`, `pnpm-workspace.yaml`) and fails if `packages/` or `content/` is present in the mirror tree. New top-level paths are private by default. |
+| ARC-008 | Framework bodies and research are loaded from `content/` by an admin import command and stored in the database; they are never in migrations, seeds, fixtures, or docs. |
 
 ## 3. Request flows
 

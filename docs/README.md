@@ -20,17 +20,17 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | planning | `roadmap.md` — phases and launch gates | written (Session 0) |
 | product | `prd.md` — product requirements | written (Session 0) |
 | product | `personas.md` — primary/secondary users | written (Session 0) |
-| product | `progression-methodology.md` — 3 D's, learning phases, adaptation rules, agenda constraints | written (Session 0) |
-| product | `priority-engine.md` — priority formula, owner tiers, confidence score, age windows | written (Session 0) |
+| **private** core | `../packages/core/docs/progression-methodology.md` — 3 D's, learning phases, adaptation rules, agenda constraints | written (Session 0) |
+| **private** core | `../packages/core/docs/priority-engine.md` — priority formula, owner tiers, confidence score, age windows | written (Session 0) |
 | product | `feedback-model.md` — three-tier session feedback | written (Session 0) |
-| product | `training-frameworks/*.md` — one per skill (v0 founder drafts; deep research session replaces them) | v0 (Session 0) |
+| **private** core | `../packages/core/docs/frameworks/*.md` — one per skill (v0 founder drafts; deep research session replaces them) | v0 (Session 0) |
 | product | `safety-escalation.md` — excluded concerns, severity tiers, screening questions, escalation UX, referrals, disclaimers | written (Session 5) |
 | product | `freemium-model.md` — entitlement states, trial, free vs premium, pricing, paywall moments, funnel events | written (Session 5) |
-| architecture | `adaptive-engine-spec.md` — deterministic pipeline, rules ENG-, reason objects, Tier 3 triggers | written (Session 1) |
-| architecture | `engine-config.md` — every tunable number, schema, defaults, validation | written (Session 1) |
+| **private** core | `../packages/core/docs/adaptive-engine-spec.md` — deterministic pipeline, rules ENG-, reason objects, Tier 3 triggers | written (Session 1) |
+| **private** core | `../packages/core/docs/engine-config.md` — every tunable number, schema, defaults, validation | written (Session 1) |
 | architecture | `data-model.md` — Supabase tables, RLS, rebuild, seeds | written (Session 2) |
-| architecture | `framework-schema.md` — typed framework document, FS- validation, versioning, example | written (Session 2) |
-| architecture | `ai-orchestration.md` — four AI jobs, call contract, sequencing, guardrails, budgets, evals | written (Session 3) |
+| **private** core | `../packages/core/docs/framework-schema.md` — typed framework document, FS- validation, versioning, example | written (Session 2) |
+| **private** core | `../packages/core/docs/ai-orchestration.md` — four AI jobs, call contract, sequencing, guardrails, budgets, evals | written (Session 3) |
 | architecture | `architecture.md` — one Next.js app, flows, engine integration, PWA, environments | written (Session 4) |
 | architecture | `tech-stack.md` — stack table, rules, env vars, exclusions | written (Session 4) |
 | architecture | `api-spec.md` — operations, payloads, crons, admin, idempotency | written (Session 4) |
@@ -39,6 +39,10 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | stories | `epics.md`, `epic-NN-*.md` | planned (Session 7) |
 | ops | `deployment.md`, `environments-and-config.md`, `observability.md`, `testing-strategy.md`, `runbook.md` | planned (Session 8) |
 | root | `AGENTS.md`, `RULES.md`, `CLAUDE.md` | planned (Session 9) |
+
+## Public and private documents
+
+This `docs/` folder is public. Rows marked **private** core live in `packages/core/docs/` of the private source repository and are not mirrored; links to them resolve only there (D-056, D-057). The curriculum itself (research notes, framework JSON) lives outside git entirely (D-058).
 
 ## Source material
 

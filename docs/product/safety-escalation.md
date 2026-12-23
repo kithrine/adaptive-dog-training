@@ -1,6 +1,6 @@
 # Safety Screening and Escalation
 
-Status: written (Session 5). Owner: product + founder. Decisions: D-004, D-008, D-054, D-055. Requirement IDs: `SAF-`. Enforced in code per `../architecture/security-and-privacy.md` §5 and `../architecture/ai-orchestration.md` AI-032.
+Status: written (Session 5). Owner: product + founder. Decisions: D-004, D-008, D-054, D-055. Requirement IDs: `SAF-`. Enforced in code per `../architecture/security-and-privacy.md` §5 and `../../packages/core/docs/ai-orchestration.md` AI-032.
 
 Biscuit trains in-scope behaviors with positive reinforcement. It does not treat aggression, resource guarding, bite history, clinical separation anxiety, or medically driven behavior. This document defines how those cases are detected, what the app does, and where it sends people.
 

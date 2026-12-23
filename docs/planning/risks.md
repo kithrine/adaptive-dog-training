@@ -21,3 +21,4 @@ Likelihood and impact: L / M / H. Owner is a role, not a person, until the team 
 
 ---
 **Why**: R-01 and R-06 are the two risks that can invalidate the product rather than merely delay it. R-06 was not identified in the original planning; it surfaced when reconciling the feedback model (a 1–5 rating) with the progression framework (80% success over 3 sessions), which measure different things.
+| R-13 | **Private material leaks through the public mirror** (a new top-level path, a doc that quotes the engine spec, a PR description). | L | H | Allowlist-only mirror with hard guards on `packages/` and `content/` and a private-doc marker scan (ARC-007); public docs reference private docs by path only; review the allowlist whenever a top-level path is added. | Eng |

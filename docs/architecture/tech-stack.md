@@ -24,7 +24,7 @@ Status: written (Session 4). Owner: engineering. Decisions: D-026, D-027, D-028,
 | Email | Supabase Auth emails for auth; transactional (weekly summary, P1) via Resend | One provider; templates in repo |
 | Testing | Vitest (unit, engine fixtures, AI post-checks), Playwright (critical flows), Supabase local for DB tests | `../ops/testing-strategy.md` |
 | Lint / format | ESLint (next config + engine import restriction), Prettier | Pre-commit via simple-git-hooks |
-| Package manager | pnpm | Lockfile committed |
+| Package manager | pnpm workspace (`apps/web`, `packages/core`) (D-056) | Lockfile committed; `@biscuit/core` is a workspace dependency, never published |
 | Observability | Vercel logs + Sentry (errors, traces), `ai_calls` and `agendas.trace` tables | `../ops/observability.md` |
 | Analytics | PostHog (product events; free tier) | Events named in `../ux/ux-spec.md`; no PII beyond user id |
 | Feature flags | Config-driven for engine; Vercel Flags SDK optional for UI experiments | Not needed for MVP launch |

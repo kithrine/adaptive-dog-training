@@ -1,6 +1,6 @@
 # Security and Privacy
 
-Status: written (Session 4). Owner: engineering + founder. Rule IDs: `SEC-`. Related: `data-model.md` §4 (RLS), `ai-orchestration.md` §8, `../product/safety-escalation.md` (Session 5).
+Status: written (Session 4). Owner: engineering + founder. Rule IDs: `SEC-`. Related: `data-model.md` §4 (RLS), `../../packages/core/docs/ai-orchestration.md` §8, `../product/safety-escalation.md` (Session 5).
 
 ## 1. Threat model (MVP)
 

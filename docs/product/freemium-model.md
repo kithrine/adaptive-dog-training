@@ -1,6 +1,6 @@
 # Freemium Model
 
-Status: written (Session 5). Owner: product + founder. Decisions: D-005, D-047, D-052, D-053. Requirement IDs: `FM-`. Config keys: `entitlement.*`, `ai.budgets.free` (`../architecture/engine-config.md`).
+Status: written (Session 5). Owner: product + founder. Decisions: D-005, D-047, D-052, D-053. Requirement IDs: `FM-`. Config keys: `entitlement.*`, `ai.budgets.free` (`../../packages/core/docs/engine-config.md`).
 
 ## 1. Entitlement states
 
@@ -47,7 +47,7 @@ Everything: multi-skill agenda up to the tier cap, all AI coaching within `ai.bu
 | Monthly | $9.99 | |
 | Annual | $59.99 | 50% off monthly; default-selected on the paywall |
 
-Stripe Tax enabled; prices are tax-exclusive; US only. Prices live in Stripe; price ids in env (`tech-stack.md` §3). Changing prices is a Stripe change plus a decision-log entry.
+Stripe Tax enabled; prices are tax-exclusive; US only. Prices live in Stripe; price ids in env (`../architecture/tech-stack.md` §3). Changing prices is a Stripe change plus a decision-log entry.
 
 ## 5. Paywall moments
 

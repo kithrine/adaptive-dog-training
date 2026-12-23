@@ -38,3 +38,7 @@ Trainer marketplace, community features, family accounts, wearables, internation
 
 ---
 **Why**: Phase order follows the discovery conclusion that the planner (Product 1) is the right place to start because it is simpler and easier to validate, while the coach (Product 2, media-assisted) is likely the more valuable business long term and depends on the data Phase 1 accumulates.
+
+## Curriculum research workstream (D-030, D-058)
+
+Runs in parallel with engineering once the framework schema is published. For each MVP skill: an exhaustive, cited literature and practitioner review (peer-reviewed canine learning research, certified-trainer protocols, breed and age considerations), synthesized into the framework schema with every stage threshold, biology gate, and coaching response traceable to a source. Output lives in `content/research/` and `content/frameworks/` (never in git). Launch gate: review by at least one credentialed positive-reinforcement trainer, recorded in `content/research/<skill>.md`.

@@ -115,7 +115,7 @@ Skills are system-defined (FR-032); rows are created by migration or admin, neve
 | skill_id | fk skills | |
 | version | int | monotonically increasing per skill |
 | status | enum draft, published, retired | exactly one `published` per skill at a time |
-| schema_version | int | `framework-schema.md` version the body conforms to |
+| schema_version | int | `../../packages/core/docs/framework-schema.md` version the body conforms to |
 | body | jsonb | the framework document (D-040) |
 | change_notes | text | |
 | created_by | fk profiles | |
@@ -244,7 +244,7 @@ A completed `agenda_items` row **is** the training record (D-041). Regeneration 
 
 ## 7. Seed data
 
-Migrations seed `breeds`, `skill_groups`, `skills`, the first `engine_config_versions` (equal to `config/engine.default.json`, CFG-004), and the v0 `framework_versions` as `published` version 1 for each MVP skill. Research-backed frameworks (D-030) become version 2+.
+Migrations seed `breeds`, `skill_groups`, `skills`, the first `engine_config_versions` (equal to `config/engine.default.json`, CFG-004), Framework bodies are **never** seeded from the repository: they are imported into `framework_versions` from the gitignored `content/frameworks/` folder by an admin import command, and the research notes live in `content/research/` (D-058). Test fixtures use synthetic frameworks, not the curriculum.
 
 ---
 **Why**: The chat's architect listed six entities (User, Dog, Skill, SkillProgress, Session, DailyAgenda) and said SkillProgress "becomes one of the most important tables in the system." Session 2 made three choices on top of that: frameworks are one JSON document per version because the engine reads them whole and nothing queries across stages (D-040); the agenda item doubles as the session record so plan and actual never drift (D-041); progress is materialized but always rebuildable from history so a progression bug is recoverable (D-042). The RLS split, where users can only touch feedback columns through a validated function, is what keeps "engine outputs are engine-owned" true at the database level rather than by convention.

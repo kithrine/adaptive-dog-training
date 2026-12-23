@@ -2,7 +2,7 @@
 
 Status: written (Session 0). Decisions referenced: D-002, D-018.
 
-Personas are used to test every flow and every piece of copy. Each persona maps to an owner skill tier used by the engine (`priority-engine.md` §3).
+Personas are used to test every flow and every piece of copy. Each persona maps to an owner skill tier used by the engine (`../../packages/core/docs/priority-engine.md` §3).
 
 ## P1 — Sarah, first-time puppy owner (primary)
 

@@ -2,7 +2,7 @@
 
 Status: written (Session 0), v2 of the BGlad PRD v1. Owner: product. Supersedes `Product Requirements Document.pdf` (Jun 2026).
 
-Requirement IDs: `FR-` functional, `NFR-` non-functional. Stories (Session 7) MUST reference these IDs. Engine internals are specified in `../architecture/adaptive-engine-spec.md`; this document states *what* the product does.
+Requirement IDs: `FR-` functional, `NFR-` non-functional. Stories (Session 7) MUST reference these IDs. Engine internals are specified in `../../packages/core/docs/adaptive-engine-spec.md`; this document states *what* the product does.
 
 ## 1. Summary
 
@@ -40,7 +40,7 @@ Assess → Training Path → Daily Agenda → Session → Feedback → Coaching 
 | ID | Requirement |
 |---|---|
 | FR-020 | During onboarding the user MUST answer: prior dog-training experience (never / one or two dogs or a puppy class / multiple dogs, comfortable with shaping and distraction work), realistic minutes per day, sessions per day they can do, and training equipment on hand (treats, treat pouch, clicker or marker word, long line, crate, harness/collar). |
-| FR-021 | The system MUST derive an owner skill tier (first-time / intermediate / experienced) from FR-020 and MUST allow the engine to revise it from outcomes (see `priority-engine.md` §3). |
+| FR-021 | The system MUST derive an owner skill tier (first-time / intermediate / experienced) from FR-020 and MUST allow the engine to revise it from outcomes (see `../../packages/core/docs/priority-engine.md` §3). |
 
 ### 3.4 Dynamic assessment (questionnaire)
 
@@ -67,7 +67,7 @@ Assess → Training Path → Daily Agenda → Session → Feedback → Coaching 
 |---|---|
 | FR-050 | The home screen MUST be today's agenda (D-013): an ordered list of mini-sessions with no clock times (D-036), each with skill, stage name, estimated minutes, and a total for the day, plus a routine strip for continuous tracks such as potty. |
 | FR-051 | The engine MUST generate an agenda horizon of 3 days. Only today MUST be shown by default; the next two days MAY be previewed and MUST be labeled as subject to change. |
-| FR-052 | The agenda MUST respect the owner's stated minutes per day and sessions per day, and the engine's per-session limits (`progression-methodology.md` §6). |
+| FR-052 | The agenda MUST respect the owner's stated minutes per day and sessions per day, and the engine's per-session limits (`../../packages/core/docs/progression-methodology.md` §6). |
 | FR-053 | The agenda MUST be regenerated after every submitted session feedback, after any profile change affecting priority, and at least once per calendar day in the user's timezone. |
 | FR-054 | A regenerated agenda MUST NOT change a session the user has already started or completed today. |
 | FR-055 | Users MUST be able to skip a session with a reason (no time / dog unwell / other). Skips are signals, not failures. |
@@ -107,8 +107,8 @@ Assess → Training Path → Daily Agenda → Session → Feedback → Coaching 
 
 | ID | Requirement |
 |---|---|
-| FR-090 | The engine MUST advance, maintain, or simplify each active skill according to the thresholds in the dog's locked framework version and the owner tier modifiers (`progression-methodology.md` §4, `priority-engine.md`). |
-| FR-091 | The engine MUST apply age and biology gates regardless of performance (`progression-methodology.md` §5). |
+| FR-090 | The engine MUST advance, maintain, or simplify each active skill according to the thresholds in the dog's locked framework version and the owner tier modifiers (`../../packages/core/docs/progression-methodology.md` §4, `../../packages/core/docs/priority-engine.md`). |
+| FR-091 | The engine MUST apply age and biology gates regardless of performance (`../../packages/core/docs/progression-methodology.md` §5). |
 | FR-092 | The engine MUST detect and respond to secondary signals: fatigue, fear/stress, plateau, regression after environment change. |
 | FR-093 | Every adaptation MUST produce a reason object that is stored with the agenda and available to the coaching layer. |
 
@@ -173,8 +173,8 @@ See `../planning/project-brief.md` §7. The single most important MVP metric is 
 
 | Item | Session | Doc |
 |---|---|---|
-| Framework JSON schema | 2 | `../architecture/framework-schema.md` |
-| LLM prompts, schemas, budgets | 3 | `../architecture/ai-orchestration.md` |
+| Framework JSON schema | 2 | `../../packages/core/docs/framework-schema.md` |
+| LLM prompts, schemas, budgets | 3 | `../../packages/core/docs/ai-orchestration.md` |
 | Billing provider, push, PWA details | 4 | `../architecture/tech-stack.md` |
 
 ---

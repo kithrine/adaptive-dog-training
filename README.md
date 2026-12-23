@@ -6,3 +6,5 @@ An adaptive dog-training coach: a rules-driven progression engine built on exper
 - Decisions: [`docs/planning/decision-log.md`](docs/planning/decision-log.md)
 
 Status: planning. No application code yet.
+
+> This public repository is a **filtered mirror** of a private source-of-truth repository. The adaptive engine, AI prompts, framework curriculum, and their specifications are private and are not part of this mirror (see `docs/planning/decision-log.md`, D-056 to D-058). What you see here is the app, the public product and architecture documentation, and the engineering process.

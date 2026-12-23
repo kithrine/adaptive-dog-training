@@ -30,3 +30,10 @@ coverage/
 
 # local memory buffers (plugin)
 .remember/
+
+# curriculum and research: protected IP, never committed (D-058)
+content/*
+!content/README.md
+
+# visual brainstorming companion sessions
+.superpowers/
