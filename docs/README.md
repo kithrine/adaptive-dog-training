@@ -42,7 +42,8 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | ux | `visual-design-reference.md` — tokens, type, color, components, dark mode, shadcn mapping | written (Session 6) |
 | ux | `content-and-tone.md` — voice, vocabulary, coaching templates, microcopy, banned terms | written (Session 6) |
 | ux | `mockups/*.html` — standalone wireframes from the Session 6 brainstorm | written (Session 6) |
-| stories | `epics.md`, `epic-NN-*.md` | planned (Session 7) |
+| stories | `epics.md` — conventions, definition of done, twelve epics in build order, story index | written (Session 7) |
+| stories | `epic-01` … `epic-12` — stories with Given/When/Then acceptance criteria, references, sizes, and a demo checkpoint per epic | written (Session 7) |
 | ops | `deployment.md`, `environments-and-config.md`, `observability.md`, `testing-strategy.md`, `runbook.md` | planned (Session 8) |
 | root | `AGENTS.md`, `RULES.md`, `CLAUDE.md` | planned (Session 9) |
 
