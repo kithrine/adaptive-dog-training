@@ -42,7 +42,7 @@ Declared once in `apps/web/src/config/env.ts` with Zod and validated at build (T
 | `APP_URL` | no | `http://localhost:3000` | the deployment URL (`VERCEL_URL`) | production domain | Vercel |
 | `NEXT_PUBLIC_SUPABASE_URL` | yes | local stack | staging | production | Supabase project settings |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | local stack | staging | production | Supabase project settings |
-| `SUPABASE_SERVICE_ROLE_KEY` | no | local stack | staging | production | Supabase project settings; read only in `src/db/service-client.ts` (TS-002) |
+| `SUPABASE_SERVICE_ROLE_KEY` | no | local stack | staging | production | Supabase project settings; read only in `apps/web/src/db/service-client.ts` (TS-002) |
 | `AI_GATEWAY_API_KEY` | no | dev key | dev key | production key | Vercel AI Gateway, one key per environment with its own spend limit |
 | `AI_PROVIDER` | no | `gateway` or `mock` | `gateway` | `gateway` | app; `mock` returns fixture outputs for offline work and tests |
 | `STRIPE_SECRET_KEY` | no | test | test | live | Stripe dashboard |
@@ -78,9 +78,9 @@ GitHub Actions secrets (not application variables): `SUPABASE_ACCESS_TOKEN`, `SU
 
 ## 5. Local setup
 
-Prerequisites: Node.js LTS (per `.nvmrc`; use fnm or nvm), pnpm via Corepack, Docker Desktop, Supabase CLI, Stripe CLI, and optionally the Vercel CLI.
+Prerequisites: Node.js LTS pinned in `.nvmrc` (use fnm or nvm), pnpm at the exact version in the root `package.json` `packageManager` field (install with `npm i -g pnpm@<version>` or the standalone installer; Corepack only on Node versions that bundle it), Docker Desktop, Supabase CLI, Stripe CLI, and optionally the Vercel CLI.
 
-1. Clone the private repository and run `pnpm install`.
+1. Clone the private repository and run `pnpm install`. If you add the public mirror as a remote for inspection, disable its push URL at once: `git remote set-url --push public DISABLED`.
 2. `supabase start` (first run pulls images). `supabase status -o env` prints the local URL and keys.
 3. Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the local Supabase values, a Stripe test secret key, and any string for `CRON_SECRET`. Generate a VAPID pair with `pnpm ops:vapid`.
 4. `supabase db reset` applies every migration and `seed.sql` (catalog tables and engine config version 1; never framework bodies, DM §7).

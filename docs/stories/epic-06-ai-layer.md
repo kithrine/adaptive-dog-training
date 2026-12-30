@@ -16,7 +16,7 @@ Refs: AI-001..006, AI-010..015, TS-004.
 
 - Given a prompt, then L1 (global role, guardrails, output contract) and L2 (framework guidance for the skill version) are static and precede the volatile payload with cache breakpoints (AI-014, AI-040, AI-041).
 - Given `ai_calls`, then `cache_read_input_tokens` is recorded and a hit rate below `ai.cacheHitAlertBelow` over a day raises an alert (AI-042).
-- Given prompt files `src/ai/prompts/<job>/v1.md`, then `ai.promptVersions` selects them and `ai_calls.prompt_version` records them (AI-015).
+- Given prompt files `packages/core/src/ai/prompts/<job>/v1.md`, then `ai.promptVersions` selects them and `ai_calls.prompt_version` records them (AI-015).
 
 Refs: AI-014, AI-015, AI-040..042.
 

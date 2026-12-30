@@ -23,7 +23,7 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | **private** core | `../packages/core/docs/progression-methodology.md` — 3 D's, learning phases, adaptation rules, agenda constraints | written (Session 0) |
 | **private** core | `../packages/core/docs/priority-engine.md` — priority formula, owner tiers, confidence score, age windows | written (Session 0) |
 | product | `feedback-model.md` — three-tier session feedback | written (Session 0) |
-| **private** core | `../packages/core/docs/frameworks/*.md` — one per skill (v0 founder drafts; deep research session replaces them) | v0 (Session 0) |
+| **private** core | `../packages/core/docs/frameworks/*.md` — one per skill (six v0 founder drafts, four scope briefs; the deep research pass replaces them) | v0 (Session 0) |
 | product | `safety-escalation.md` — excluded concerns, severity tiers, screening questions, escalation UX, referrals, disclaimers | written (Session 5) |
 | product | `freemium-model.md` — entitlement states, trial, free vs premium, pricing, paywall moments, funnel events | written (Session 5) |
 | **private** core | `../packages/core/docs/adaptive-engine-spec.md` — deterministic pipeline, rules ENG-, reason objects, Tier 3 triggers | written (Session 1) |
@@ -31,7 +31,7 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | architecture | `data-model.md` — Supabase tables, RLS, rebuild, seeds | written (Session 2) |
 | **private** core | `../packages/core/docs/framework-schema.md` — typed framework document, FS- validation, versioning, example | written (Session 2) |
 | **private** core | `../packages/core/docs/ai-orchestration.md` — four AI jobs, call contract, sequencing, guardrails, budgets, evals | written (Session 3) |
-| architecture | `architecture.md` — one Next.js app, flows, engine integration, PWA, environments | written (Session 4) |
+| architecture | `architecture.md` — one deployable with a private engine package, flows, engine integration, PWA, environments | written (Session 4) |
 | architecture | `tech-stack.md` — stack table, rules, env vars, exclusions | written (Session 4) |
 | architecture | `api-spec.md` — operations, payloads, crons, admin, idempotency | written (Session 4) |
 | architecture | `security-and-privacy.md` — RLS, secrets, AI controls, advice safety, privacy, launch checklist | written (Session 4) |

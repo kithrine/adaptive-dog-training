@@ -28,7 +28,7 @@ Same frame as §1 with: question text in regular weight, puppy-mouthing carve-ou
 | Coming soon | deferred goals with "joins as X settles" | deferred list (FR-042) |
 | Commitment / Stage | two key-value rows | capacity, learning phase |
 | Strategy | coach-note block, 1–2 sentences | template keyed on tier and age |
-| Tier B card | if any excluded concern | SAF §4 |
+| Excluded-skills note | one line if any excluded concern, linking to Safety & help (the Tier B card itself was shown after screening, SAF-012) | SAF §4 |
 | CTA | Begin Day 1 (anonymous → account screen) | |
 
 Revisit mode (Dog tab): same screen with "Swap" links on newly activated skills and a "Change goals" link.

@@ -1,6 +1,6 @@
 # Data Model
 
-Status: written (Session 2). Owner: engineering. Decisions: D-023, D-024, D-027, D-040 to D-043. Rule IDs: `DM-`. Database: Supabase Postgres. Migrations live in `supabase/migrations/` and are the executable truth; this document is the design and the invariants a migration must preserve.
+Status: written (Session 2). Owner: engineering. Decisions: D-023, D-024, D-027, D-040 to D-043. Rule IDs: `DM-`. Database: Supabase Postgres. Migrations live in `apps/web/supabase/migrations/` and are the executable truth; this document is the design and the invariants a migration must preserve.
 
 ## 1. Principles
 
@@ -88,7 +88,7 @@ Types are Postgres. `pk` = primary key, `fk` = foreign key. Enums are Postgres e
 | Column | Type | Notes |
 |---|---|---|
 | rank | enum primary, secondary | user intent, FR-032 |
-| source | enum user, recommended | engine-recommended goals the user did not pick (PE userGoal 0.2) |
+| source | enum user, recommended | engine-recommended goals the user did not pick (valued at `priority.recommendedGoalValue`) |
 | selected_at | timestamptz | |
 
 ### 3.3 Catalog and frameworks
@@ -195,15 +195,15 @@ Written only by the engine (service role). Rebuilt by `rebuild_progress(dog_id)`
 
 A completed `agenda_items` row **is** the training record (D-041). Regeneration deletes `pending` items for today and inserts new ones; `started`, `completed`, `partial`, `skipped` rows are never deleted (ENG-093). Projected days are fully replaced.
 
-**dog_events** (pk `id`) — dog_id, type (enum: goal_added, goal_removed, skill_activated, skill_swapped, tier_promoted, execution_diagnostic, comeback, profile_changed, framework_locked, escalation_shown), payload jsonb, created_at. Append-only audit trail; used by rebuild and analytics.
+**dog_events** (pk `id`) — dog_id, type (enum: goal_added, goal_removed, skill_activated, skill_swapped, tier_promoted, execution_diagnostic, comeback, profile_changed, framework_locked, escalation_shown, escalation_acknowledged, disclaimer_accepted), payload jsonb, created_at. Append-only audit trail; used by rebuild and analytics.
 
 ### 3.5 Platform
 
-**subscriptions** (pk `user_id`) — provider, provider_customer_id, provider_subscription_id, status (trialing, active, past_due, canceled, none), plan, current_period_end, updated_at. Entitlement is derived: `premium` iff status in (trialing, active). Provider specifics in `tech-stack.md`.
+**subscriptions** (pk `user_id`) — provider, provider_customer_id, provider_subscription_id, status (trialing, active, past_due, canceled, none), plan, current_period_end, updated_at. Entitlement is derived by `getEntitlement` per `../product/freemium-model.md` §1 (`past_due` keeps premium for the grace period; see §8). Provider specifics in `tech-stack.md`.
 
 **push_subscriptions** (pk `id`) — user_id, endpoint, keys jsonb, user_agent, created_at, last_success_at.
 
-**ai_calls** (pk `id`) — user_id, dog_id, agenda_item_id nullable, purpose (enum questionnaire_followup, exercise_render, coaching, note_interpretation), model, prompt_version, input_tokens, output_tokens, cost_usd, latency_ms, status (ok, fallback, error), created_at. Feeds the per-user daily budget (NFR-005) and observability (NFR-010).
+**ai_calls** (pk `id`) — user_id, dog_id, agenda_item_id nullable, purpose (enum questionnaire_followup, exercise_render, coaching, note_interpretation), model, prompt_version, input_tokens, output_tokens, cache_read_input_tokens, cost_usd, latency_ms, status (ok, fallback, error), created_at. Feeds the per-user daily budget (NFR-005) and observability (NFR-010).
 
 ## 4. Row-level security
 
@@ -244,14 +244,14 @@ A completed `agenda_items` row **is** the training record (D-041). Regeneration 
 
 ## 7. Seed data
 
-Migrations seed `breeds`, `skill_groups`, `skills`, the first `engine_config_versions` (equal to `config/engine.default.json`, CFG-004), Framework bodies are **never** seeded from the repository: they are imported into `framework_versions` from the gitignored `content/frameworks/` folder by an admin import command, and the research notes live in `content/research/` (D-058). Test fixtures use synthetic frameworks, not the curriculum.
+Migrations seed `breeds`, `skill_groups`, `skills`, the first `engine_config_versions` (equal to `packages/core/src/config/engine.default.json`, CFG-004), Framework bodies are **never** seeded from the repository: they are imported into `framework_versions` from the gitignored `content/frameworks/` folder by an admin import command, and the research notes live in `content/research/` (D-058). Test fixtures use synthetic frameworks, not the curriculum.
 
 ---
 **Why**: The chat's architect listed six entities (User, Dog, Skill, SkillProgress, Session, DailyAgenda) and said SkillProgress "becomes one of the most important tables in the system." Session 2 made three choices on top of that: frameworks are one JSON document per version because the engine reads them whole and nothing queries across stages (D-040); the agenda item doubles as the session record so plan and actual never drift (D-041); progress is materialized but always rebuildable from history so a progression bug is recoverable (D-042). The RLS split, where users can only touch feedback columns through a validated function, is what keeps "engine outputs are engine-owned" true at the database level rather than by convention.
 
 ## 8. Additions from Session 5 (entitlement)
 
-- `profiles.trial_started_at`, `profiles.trial_ends_at` (timestamptz): app-managed 14-day trial (FM-002). Set by the profile-creation trigger.
+- `profiles.trial_started_at`, `profiles.trial_ends_at` (timestamptz): app-managed 14-day trial (FM-002). Set when an account is created or an anonymous session is linked (`linkAccount`), not when the anonymous `auth.users` row is inserted (D-066).
 - `trial_ledger` (pk `email_hash` text, `trial_started_at`): survives account purge so a re-created account within 90 days does not restart the trial (FM-003). Contains no reversible PII.
 - `getEntitlement(profile, subscription, now)` is the single derivation (FM-001); `subscriptions.status` gains `past_due` handling with `entitlement.graceDays`.
 

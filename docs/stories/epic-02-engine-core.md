@@ -21,7 +21,7 @@ As the maintainer I want the engine config as a Zod schema with the defaults tab
 
 - Given `engine-config.md` §2–3 and §6–8, then `packages/core/src/config/schema.ts` and `engine.default.json` match, including `ai`, `entitlement`, and `signals.minAttemptsForSignal`.
 - Given CFG-010..019, when a config violates one, then validation names it.
-- Given the engine code, then a lint rule or test fails on numeric literals in `src/engine/**` except `0`, `1`, `100`, and array indexes.
+- Given the engine code, then a lint rule or test fails on numeric literals in `packages/core/src/engine/**` except `0`, `1`, `100`, and array indexes.
 
 Refs: CFG-001..019, D-017.
 
@@ -91,10 +91,11 @@ Refs: ENG-004, ENG-100, ENG-101, D-022.
 
 As the maintainer I want fixture dogs and expected outputs so that the progression methodology's worked example is executable.
 
-- Given fixture state for Puppy A (recall 90% over 3 sessions) and Puppy B (20%), when the engine runs, then A's reason is advance (ENG-042) and B's is simplify (ENG-041), and tomorrow's agendas match `progression-methodology.md` §8 in skills, stage, and D changes.
+- Given fixture state for Puppy A (recall well above the advance threshold over the window) and Puppy B (well below it), when the engine runs, then A's reason is advance (ENG-042) and B's is simplify (ENG-041), and tomorrow's agendas match `progression-methodology.md` §8 in skills, stage, and D changes.
 - Given the fixtures directory, then it documents how to add a scenario (state, config overrides, expected output, snapshot) in a README.
+- Given `pnpm core:coverage`, then the script exists in this story: it parses rule ids from `packages/core/docs/*.md`, compares them with `// @rule` tags, and reads `packages/core/expected-uncovered.json`, which this story seeds with every id not yet covered so the gate is green from day one and only shrinks (TEST-001).
 
-Refs: PM §8, NFR-004, ARC-011.
+Refs: PM §8, NFR-004, ARC-011, TEST-001.
 
 ## S-02-10 Content import command (M)
 

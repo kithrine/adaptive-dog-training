@@ -10,7 +10,7 @@ As the maintainer I want a pnpm workspace with `apps/web` (Next.js App Router, T
 
 - Given a fresh clone, when I run `pnpm install && pnpm dev`, then the app serves a placeholder home at `localhost:3000` and `@biscuit/core` is importable from `apps/web`.
 - Given the repo root, then `pnpm-workspace.yaml`, root `package.json` scripts (`dev`, `build`, `lint`, `typecheck`, `test`), `.nvmrc`/engines (Node LTS), Prettier and ESLint configs exist and pass.
-- Given the mirror allowlist (ARC-007), then only `apps/web`, `docs`, root `package.json`, `pnpm-workspace.yaml`, README, LICENSE, `.gitignore`, `.gitattributes`, `AGENTS.md`, `RULES.md`, `CLAUDE.md` appear in the public mirror after merge.
+- Given the mirror allowlist (ARC-007), then only the allowlisted paths appear in the public mirror after merge (verified by the mirror run and the public repo's top level); the root `README.md` status line reflects the scaffold; `LICENSE` is added once Kit has chosen the license (decision-log row).
 
 Refs: ARC-001, ARC-006, TS-001..007, D-056.
 
@@ -18,7 +18,8 @@ Refs: ARC-001, ARC-006, TS-001..007, D-056.
 
 As the maintainer I want lint and test rules that stop framework or I/O code from entering the engine so that ARC-002 is enforced, not hoped.
 
-- Given `packages/core/src/engine`, when a file imports `next`, `react`, `@supabase/*`, `ai`, `stripe`, `node:fs`, or `node:http`, then `pnpm lint` fails with a message naming ARC-002.
+- Given `packages/core/src/engine`, when a file imports any non-relative specifier other than `zod` (for example `next`, `react`, `@supabase/*`, `ai`, `stripe`, `node:fs`, `fs`, `node:http`), then `pnpm lint` fails with a message naming ARC-002; when a file references `Date`, `Math.random`, `crypto`, or `performance`, then lint fails naming ENG-002.
+- Given the lint configuration, then a test asserts its severity and restricted set, and a static test asserts every engine import is relative or `zod` (TEST-009).
 - Given `packages/core`, then it has its own Vitest project runnable with `pnpm --filter @biscuit/core test`.
 - Given `packages/core/package.json`, then its only runtime dependency is `zod`.
 
@@ -30,7 +31,7 @@ As the maintainer I want the schema from the data model as SQL migrations with R
 
 - Given `supabase start` locally, when migrations apply, then all tables in `data-model.md` §3 exist with enums, foreign keys, indexes (§6), and `trial_ledger`, `tally_mode`, `reason_chips` (§8–9).
 - Given RLS policies per §4, when the policy test suite runs, then a user cannot read another user's dogs, agendas, or items, cannot write `skill_progress` or `agendas`, and can update only feedback columns of their own `agenda_items` through `submit_feedback`.
-- Given `profiles`, then a trigger creates the row on `auth.users` insert with `trial_started_at`, `trial_ends_at`, and timezone from the signup metadata.
+- Given `profiles`, then a trigger creates the row on `auth.users` insert with the timezone from the signup metadata; `trial_started_at` and `trial_ends_at` are set by the account-creation and link paths, not by the trigger (FM-002, D-066).
 - Given `supabase gen types`, then generated types are committed to `apps/web/src/db/types.ts`.
 - Given seeds, then `breeds`, `skill_groups`, `skills`, and the first `engine_config_versions` row exist, and no framework bodies are seeded (DM §7).
 
@@ -44,7 +45,7 @@ As an owner I want to sign up with email or Google, and to start anonymously, so
 - Given a first visit, when onboarding starts, then an anonymous Supabase session exists and can own `dogs` and `assessments`.
 - Given an anonymous session with data, when I create an account, then the session is linked (same user id) and the data remains.
 - Given a password reset request, then the email flow completes and I can sign in with the new password.
-- Given server components and actions, then they use the `@supabase/ssr` session client; the service client is used only in `src/db/service-client.ts`.
+- Given server components and actions, then they use the `@supabase/ssr` session client; the service client is used only in `apps/web/src/db/service-client.ts`.
 
 Refs: FR-001, FR-002, FR-005, TS-002, SEC-002.
 
@@ -53,7 +54,7 @@ Refs: FR-001, FR-002, FR-005, TS-002, SEC-002.
 As the maintainer I want environment variables validated at boot so that a missing secret fails the build, not a request.
 
 - Given `src/config/env.ts` with Zod, when a required variable is missing, then `pnpm build` fails naming it.
-- Given `.env.example`, then it lists every variable from `tech-stack.md` §3 with no values.
+- Given `.env.example`, then it lists every variable from `../ops/environments-and-config.md` §3 with no values.
 - Given Vercel, then `vercel env` holds the values per environment and none are in the repo.
 
 Refs: TS-005, SEC-010.
@@ -65,7 +66,7 @@ As the maintainer I want CI on every PR and preview deployments so that each dem
 - Given a PR to `main` on the private repo, when CI runs, then lint, typecheck, unit tests, core fixtures, and RLS policy tests run and must pass before merge.
 - Given a push to a branch, then Vercel creates a preview deployment connected to the staging Supabase project.
 - Given a merge to `main`, then production deploys and the mirror workflow runs.
-- Given `vercel.ts`, then crons for agendas (hourly), reminders (15 min), purge (daily), progress-audit (nightly) are declared with `CRON_SECRET` protection on their routes.
+- Given `vercel.ts`, then the purge (daily) and progress-audit (nightly) crons are declared with `CRON_SECRET` protection on their routes; the agendas (hourly) and reminders (15 min) crons are declared in S-04-02 and S-10-05 once the Vercel project is on Pro (`../ops/deployment.md` §5).
 
 Refs: ARC 3.4, SEC-012, `../ops/deployment.md`.
 

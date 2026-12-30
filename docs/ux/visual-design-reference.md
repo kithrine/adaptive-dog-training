@@ -56,7 +56,7 @@ Warm and grounded. The product is named after the reward; the palette is cream, 
 | Chip | 999 px, `--surface-3` fill, 11–12 px; selected: accent outline + accent text (not fill) |
 | Segmented control | three equal cells, tan outline, selected tan fill with ink text (feedback Yes/Partly/No) |
 | Number row | equal tiles 8 px radius; selected `--success` fill; zero tile selected is `--muted` fill |
-| Stepper | − value + in one pill, 26 px round buttons |
+| Stepper | − value + in one pill, 26 px visual buttons with a 44 px hit area (NFR-009) |
 | Coach note | `--surface-2` block with 3 px `--tan` left rule, 0/10/10/0 radius, label "FROM YOUR COACH" |
 | Routine strip | `--surface-3` pill row with an 8 px tan dot |
 | Stage dots | equal-width 6 px bars: done `--success`, current `--tan`, locked `--border` |

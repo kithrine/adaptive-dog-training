@@ -80,7 +80,7 @@ Refs: FR-040..042, ENG-060, PE-002, D-014, D-066.
 As a new owner I want to save my dog's path by creating an account so that tomorrow can adapt to today.
 
 - Given Begin Day 1 while anonymous, then the Create account screen (email + password or Google) with the disclaimer checkbox (SAF-050) appears; on success the anonymous session is linked, the disclaimer acceptance is logged with version, and I land on Today without an engine rerun.
-- Given an email already registered, then I am offered sign-in and, on success, asked whether to keep the new dog (merge) or discard.
+- Given an email already registered, then I am offered sign-in and, on success, asked whether to replace the account's dog with the new one or discard the new one (one dog per account in MVP, FR-004).
 
 Refs: FR-001, FR-005, SAF-050, SEC-032, D-066.
 

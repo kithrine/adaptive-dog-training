@@ -20,11 +20,11 @@ Status: written (Session 6). The chosen layouts from the brainstorm, as annotate
 │ ▍FROM YOUR COACH             │  coach note block (1–3 sentences, day-level)
 │ ▍Yesterday's recall was …    │
 ├──────────────────────────────┤
-│ ● Potty routine · every 90m  │  routine strip (compact, no Start)
+│ ● Potty routine · scheduled  │  routine strip (compact, no Start)
 ├──────────────────────────────┤
 │ NEXT UP                      │  hero card, 1.5 px tan border
 │ Recall                       │
-│ Stage 2 · Mid indoor · 4 min │
+│ Stage 2 · Quiet room · 4 min │
 │ [     Start session      ]   │  primary button
 ├──────────────────────────────┤
 │ THEN                         │
@@ -43,7 +43,7 @@ Rejected: equal session cards (no "what first"), checklist-only (small targets).
 ```
 ┌──────────────────────────────┐
 │ ‹  Today · Session 1 of 3    │
-│ Recall · Mid indoor          │
+│ Recall · Quiet room          │
 │ Stage 2 · about 4 min        │
 │ [10 ft] [10 reps] [None]     │  pinned param tiles
 │ ┌Setup┐┌Do it┐┌Trouble?┐     │  tabs
@@ -118,12 +118,12 @@ Yes                         Partly                        No
 │ Week 3 · Puppy foundations   │
 │ [11 sessions][5 streak][1 ↑] │  this-week strip (small)
 │ WORKING ON                   │
-│ ┌ Recall    Stage 2 of 5 ───┐│
+│ ┌ Recall    Stage 2 ────────┐│
 │ │ ▮▮▯▯▯  Progressing well.  ││  dots + status sentence
 │ └───────────────────────────┘│
-│ ┌ Potty     Stage 2 of 4 ───┐│
-│ │ ▮▮▯▯  On schedule. Stage 3││
-│ │ unlocks as bladder matures││
+│ ┌ Potty     Stage 2 ────────┐│
+│ │ ▮▮▯▯  On schedule. Next up││
+│ │ when the routine holds    ││
 │ └───────────────────────────┘│
 │ COMING SOON                  │
 │ Leash walking · joins when … │

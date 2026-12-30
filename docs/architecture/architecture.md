@@ -1,10 +1,10 @@
 # System Architecture
 
-Status: written (Session 4). Owner: engineering. Decisions: D-020, D-026, D-027, D-048 to D-051. Rule IDs: `ARC-`. Companion docs: `tech-stack.md` (what), `api-spec.md` (interfaces), `data-model.md` (storage), `../../packages/core/docs/adaptive-engine-spec.md` (decisions), `../../packages/core/docs/ai-orchestration.md` (language), `security-and-privacy.md`.
+Status: written (Session 4). Owner: engineering. Decisions: D-020, D-026, D-027, D-048, D-050, D-051, D-056. Rule IDs: `ARC-`. Companion docs: `tech-stack.md` (what), `api-spec.md` (interfaces), `data-model.md` (storage), `../../packages/core/docs/adaptive-engine-spec.md` (decisions), `../../packages/core/docs/ai-orchestration.md` (language), `security-and-privacy.md`.
 
 ## 1. Shape
 
-Biscuit is a single Next.js application deployed on Vercel, backed by Supabase (Postgres, Auth, Storage), with Claude models reached through the Vercel AI Gateway and Stripe for subscriptions. The adaptive engine is a pure TypeScript module inside the app with no framework or I/O imports.
+Biscuit is one deployable, a Next.js application on Vercel, backed by Supabase (Postgres, Auth, Storage), with Claude models reached through the Vercel AI Gateway and Stripe for subscriptions. The adaptive engine is a pure TypeScript workspace package (`@biscuit/core`, D-056) with no framework or I/O imports.
 
 ```
 ┌──────────────── Browser / installed PWA ────────────────┐
@@ -17,10 +17,10 @@ Biscuit is a single Next.js application deployed on Vercel, backed by Supabase (
 │ Vercel (Node runtime, Fluid Compute)                    │
 │  app routes ─ server actions ─ route handlers           │
 │  ┌─────────────┐  ┌──────────────┐  ┌────────────────┐  │
-│  │ src/engine  │  │ src/ai       │  │ src/billing    │  │
+│  │ core/engine │  │ core/ai      │  │ web/billing    │  │
 │  │ pure, no IO │  │ AI SDK jobs  │  │ Stripe         │  │
 │  └─────────────┘  └──────────────┘  └────────────────┘  │
-│  src/db (Supabase clients, queries)   src/admin         │
+│  web/db (Supabase clients, queries)   web/admin         │
 │  crons: agendas, reminders, purge, progress-audit       │
 └──────┬───────────────────┬──────────────────┬───────────┘
        │ service role      │ gateway          │ webhooks
@@ -33,9 +33,9 @@ Biscuit is a single Next.js application deployed on Vercel, backed by Supabase (
 
 | ID | Rule |
 |---|---|
-| ARC-001 | One deployable: the Next.js app. No separate API service in MVP (D-049). |
-| ARC-002 | The engine (`src/engine`) MUST NOT import from `next`, `react`, `@supabase/*`, `ai`, or any I/O library. Enforced by an ESLint `no-restricted-imports` rule scoped to that folder and by its own Vitest project. |
-| ARC-003 | All database writes to engine-owned tables go through `src/db/engine-writes.ts` using the service role, called only from server code (DM-010). |
+| ARC-001 | One deployable: the Next.js app. No separate API service in MVP (D-049 as superseded by D-056: one app plus one private workspace package). |
+| ARC-002 | The engine (`packages/core/src/engine`) MUST NOT import from `next`, `react`, `@supabase/*`, `ai`, or any I/O library. Enforced by an ESLint `no-restricted-imports` rule scoped to that folder and by its own Vitest project. |
+| ARC-003 | All database writes to engine-owned tables go through `apps/web/src/db/engine-writes.ts` using the service role, called only from server code (DM-010). |
 | ARC-004 | The default Node.js runtime (Fluid Compute) is used for every route; the Edge runtime is not used. |
 | ARC-005 | Long or fan-out work (nightly agenda generation, purge) runs in Vercel Cron route handlers with a cursor so a run can resume within the function timeout; Vercel Queues are a Phase 2 option when fan-out exceeds what a cron loop handles. |
 
@@ -72,18 +72,19 @@ docs/                       # public docs (this folder)
 
 | ID | Rule |
 |---|---|
-| ARC-006 | `apps/web` imports the engine only as `@biscuit/core` (workspace package). It MUST NOT contain engine logic, prompts, or framework content. |
-| ARC-007 | The mirror workflow copies an explicit allowlist (`README.md`, `LICENSE`, `AGENTS.md`, `RULES.md`, `CLAUDE.md`, `.gitignore`, `.gitattributes`, `docs`, `apps/web`, root `package.json`, `pnpm-workspace.yaml`) and fails if `packages/` or `content/` is present in the mirror tree. New top-level paths are private by default. |
+| ARC-006 | `apps/web` imports the engine only as `@biscuit/core` (workspace package, consumed as TypeScript source through Next.js `transpilePackages`; no build artifact). It MUST NOT contain engine logic, prompts, or framework content. |
+| ARC-007 | The mirror workflow copies an explicit allowlist (`README.md`, `LICENSE`, `AGENTS.md`, `RULES.md`, `CLAUDE.md`, `.gitignore`, `.gitattributes`, `.nvmrc`, `.npmrc`, `.editorconfig`, `.prettierrc`, `.prettierignore`, `tsconfig.base.json`, `eslint.config.mjs`, `pnpm-lock.yaml`, `docs`, `apps/web`, root `package.json`, `pnpm-workspace.yaml`) and fails if `packages/` or `content/` is present in the mirror tree. New top-level paths are private by default. The mirror is a showcase, not a buildable checkout: `@biscuit/core` is absent by design. |
 | ARC-008 | Framework bodies and research are loaded from `content/` by an admin import command and stored in the database; they are never in migrations, seeds, fixtures, or docs. |
 
 ## 3. Request flows
 
 ### 3.1 Onboarding
 
-1. Sign up (Supabase Auth) → `profiles` row via DB trigger.
+1. Start → anonymous Supabase session (D-066, Session 6 amendment) → `profiles` row via DB trigger.
 2. Dog profile and owner questions (server actions, resumable in `profiles.onboarding_state`).
-3. Dynamic questionnaire: branching definition is a versioned TypeScript object in `src/app/(app)/onboarding/questionnaire.ts`; AI follow-up job (AI job 1) when a branch is flagged ambiguous; safety screening evaluated server-side (`security-and-privacy.md` §5, `../product/safety-escalation.md`).
+3. Dynamic questionnaire: branching definition is a versioned TypeScript object in `apps/web/src/app/(app)/onboarding/questionnaire.ts`; AI follow-up job (AI job 1) when a branch is flagged ambiguous; safety screening evaluated server-side (`security-and-privacy.md` §5, `../product/safety-escalation.md`).
 4. Complete → server action: write `dog_goals`, lock framework versions into `skill_progress`, run engine (first agenda), pre-render today's items (AI job 2), return the Training Path payload (FR-040) built from the engine's priority trace.
+5. Create account (after the Training Path): link the anonymous session to email + password or Google; no engine rerun; the trial starts here (FM-002); disclaimer acceptance recorded (SAF-050).
 
 ### 3.2 Today
 
@@ -113,9 +114,9 @@ Checkout: server action creates a Stripe Checkout Session (subscription, Stripe 
 
 | ID | Rule |
 |---|---|
-| ARC-010 | `src/engine/index.ts` exports `generateAgenda(state, config, now)` and the step functions. `src/db/engine-state.ts` builds `EngineState` from the database; `src/db/engine-writes.ts` persists `EngineOutput`. No other module calls engine internals. |
+| ARC-010 | `packages/core/src/engine/index.ts` exports `generateAgenda(state, config, now)` and the step functions. `apps/web/src/db/engine-state.ts` builds `EngineState` from the database; `apps/web/src/db/engine-writes.ts` persists `EngineOutput`. No other module calls engine internals. |
 | ARC-011 | The engine's fixtures (`__fixtures__`) are the shared language between product docs and code: every `ENG-` and `PM-` rule has at least one fixture case (`../ops/testing-strategy.md`). |
-| ARC-012 | `rebuild_progress(dogId)` (DM-020) lives in `src/db/rebuild.ts` and reuses the engine's step functions; it is exposed as an admin action and used in tests. |
+| ARC-012 | `rebuild_progress(dogId)` (DM-020) lives in `apps/web/src/db/rebuild.ts` and reuses the engine's step functions; it is exposed as an admin action and used in tests. |
 
 ## 5. Offline and PWA (D-051)
 
@@ -123,11 +124,11 @@ Checkout: server action creates a Stripe Checkout Session (subscription, Stripe 
 |---|---|
 | ARC-020 | The service worker precaches the app shell and runtime-caches today's agenda payload and rendered exercise text (stale-while-revalidate). |
 | ARC-021 | Feedback submissions made offline are queued in IndexedDB with their idempotency key and replayed on reconnect; the UI shows "saved, will sync". Coaching for queued items is fetched after sync. |
-| ARC-022 | Install prompt is part of onboarding on supported browsers; on iOS the reminder opt-in explains that install is required for notifications. |
+| ARC-022 | The install prompt is offered after the first completed session's coaching card (D-068, FR-142), not during onboarding; on iOS the reminder opt-in explains that install is required for notifications. |
 
 ## 6. Environments
 
-Local (Supabase CLI, `.env.local`, config from `config/engine.default.json`), Preview (Vercel preview deployments against a staging Supabase project), Production. Details and promotion rules in `../ops/environments-and-config.md` and `../ops/deployment.md`.
+Local (Supabase CLI, `.env.local`, config from `packages/core/src/config/engine.default.json`), Preview (Vercel preview deployments against a staging Supabase project), Production. Details and promotion rules in `../ops/environments-and-config.md` and `../ops/deployment.md`.
 
 ## 7. Non-functional mapping
 

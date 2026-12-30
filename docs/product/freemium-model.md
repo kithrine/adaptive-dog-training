@@ -29,7 +29,7 @@ Everything: multi-skill agenda up to the tier cap, all AI coaching within `ai.bu
 | Projected days | Hidden | Shown |
 | AI coaching | 1 AI coaching response per day (`ai.budgets.free.perDay.coaching = 1`); template coaching after | Full budget |
 | Exercise rendering | AI-rendered for the unlocked item (`exerciseRender = 1`); templates otherwise | All |
-| Tier 3 follow-ups | Off (`questionnaireFollowup = 0`; note interpretation 1/day so the engine still learns) | On |
+| Tier 3 follow-ups | Only within the single daily AI coaching response (they are part of the coaching job, AI-031); note interpretation 1/day so the engine still learns | On |
 | Progress and history | Visible | Visible |
 | Goals | Can select; engine still prioritizes across all; only the top one is trained | All |
 | Skills in advancement | Effectively 1 | Tier cap |
@@ -77,7 +77,7 @@ Stripe Tax enabled; prices are tax-exclusive; US only. Prices live in Stripe; pr
 | `entitlement.graceDays` | 7 |
 | `entitlement.freeDailyItems` | 1 |
 | `ai.budgets.free.perDay` | coaching 1, exerciseRender 1, noteInterpretation 1, questionnaireFollowup 0 |
-| `ai.budgets.free.usdPerDay` | 0.03 |
+| `ai.budgets.free.usdPerDay` | set in `engine-config.md` §7 (private) |
 
 ---
 **Why**: The chat agreed on freemium because the value is ongoing adaptation, and that users must be able to try the loop before paying. Session 5 resolved the shape: a no-card trial lets the free user experience the multi-skill agenda and the coaching voice (the two differentiators), and the post-trial tier keeps the loop alive on one skill so retention and the hypothesis can still be measured. The free tier is narrowed, never paused, because a stalled puppy owner churns and a progressing one converts.

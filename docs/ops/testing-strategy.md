@@ -33,13 +33,14 @@ Status: written (Session 8). Owner: engineering. Decisions: D-020 (engine fixtur
 
 | ID | Rule |
 |---|---|
-| TEST-001 | Every `ENG-`, `PM-`, `PE-`, `CFG-`, and `FS-` rule id MUST appear in a `@rule` tag of at least one test (`it("...", { meta: { rules: ["ENG-020"] } })` or a comment convention the manifest script reads). `pnpm core:coverage` parses the rule ids from `packages/core/docs/*.md`, compares them with the tags, and fails CI when any id is uncovered or any tag names an id that does not exist. |
+| TEST-001 | Every `ENG-`, `PM-`, `PE-`, `CFG-`, and `FS-` rule id MUST be covered by at least one test tagged with a `// @rule ENG-020 ENG-021` comment on the line above its `it(` or `test(`. `pnpm core:coverage` parses the rule ids from `packages/core/docs/*.md`, compares them with the tags, and fails when any id is uncovered or any tag names an id that does not exist. Until Epic 05 completes, `packages/core/expected-uncovered.json` lists ids not yet implemented; the script fails if a listed id is in fact covered (so the list only shrinks), and the list MUST be empty by S-05-11. |
 | TEST-002 | Scenario fixtures live in `packages/core/src/__fixtures__/scenarios/<name>/` as `state.json`, `config.json`, `now.txt`, and `expected.json`. The test runs `generateAgenda(state, config, now)` and deep-equals the output; it then runs it a second time and asserts the serialized output is byte-identical (ENG-002, NFR-004). |
 | TEST-003 | Required scenarios: Puppy A and Puppy B from the progression methodology; the four priority scenarios from the priority doc; comeback after 5 and after 14 days; capacity trimming; group cap; version locking (publishing a new framework version changes nothing for a locked dog); free versus premium entitlement locking; an excluded concern blocking activation (ENG-031); tally-derived versus rating-derived signals including Partly and No with zero attempts (ENG-020a..c); the age-window and biology gates at their boundaries. |
 | TEST-004 | Fixture frameworks are synthetic: invented skill ids and names, invented stage text and coaching lines, realistic structure and field coverage. Their README states that they are not the curriculum and MUST NOT be replaced by it. When the v1 curriculum introduces a schema field the fixtures lack, the fixtures gain a synthetic use of it (S-12-13). |
 | TEST-005 | Expected outputs change only with an explanation. `-u` style snapshot updates are forbidden in CI. A PR that changes any `expected.json` lists the rule ids whose behavior changed and why; the reviewer (Kit at the demo checkpoint, the agent in the PR text) can see the diff. |
 | TEST-006 | Validation is table-driven: for each `CFG-` and `FS-` rule there is a minimal invalid document and the test asserts the violation list contains exactly that id. `engine.default.json` and every synthetic fixture framework validate clean. |
 | TEST-007 | Property tests with fast-check cover invariants that fixtures cannot enumerate: confidence stays within its bounds; priority ranking is monotonic in each term with the others fixed; no agenda exceeds the dog's capacity or the group cap; the engine never selects a skill in `excluded_concerns`; serialization round-trips. Seeds are fixed so failures reproduce. |
+| TEST-009 | A test asserts the engine lint block: `no-restricted-imports` at severity `error` with a restricted set covering every non-relative specifier other than `zod`, plus the determinism restrictions on `Date`, `Math.random`, `crypto`, and `performance`; a static test walks `src/engine` imports and asserts each is relative or `zod` (RULE-010, RULE-012). |
 | TEST-008 | Engine timing: a Vitest test runs the largest scenario fixture 50 times and asserts the mean is under the budget the architecture assumes for regeneration (NFR-003 allocates the engine well under one second). The number lives in the test with a comment. |
 
 ## 4. Application
@@ -65,7 +66,7 @@ Status: written (Session 8). Owner: engineering. Decisions: D-020 (engine fixtur
 
 | ID | Rule |
 |---|---|
-| TEST-030 | Post-checks are unit tested with positive and negative cases: banned terms (AI-032), action echoed, length and tone band, no invented numbers, follow-up only when triggered. |
+| TEST-030 | Post-checks are unit tested with positive and negative cases: banned terms (`ai-orchestration.md` §5.3), action echoed, length and tone band, no invented numbers, follow-up only when triggered. |
 | TEST-031 | Fault injection (AI-072): timeout, refusal, malformed output, schema mismatch, budget exhausted, and provider error each produce the documented fallback with `status = fallback`, an `ai_calls` row, and no user-visible error, using the AI SDK's mock language model. |
 | TEST-032 | Budgets (AI-050, AI-051): the degradation order is asserted job by job as the per-user counters and the global ceiling are exhausted. |
 | TEST-033 | Prompt layering: a snapshot test over the assembled prompt asserts the static layers are byte-stable across calls (so the cache breakpoint holds) and that user text appears only in the user turn (SEC-021). |
@@ -102,7 +103,7 @@ Status: written (Session 8). Owner: engineering. Decisions: D-020 (engine fixtur
 | ID | Rule |
 |---|---|
 | TEST-070 | `seed.sql` seeds catalog tables and engine config version 1 only. `pnpm seed:demo` creates the demo accounts and dogs named in the demo scripts with synthetic histories of configurable length, using whichever frameworks are published in the target environment. It refuses to run when `APP_ENV` is `production` (ENV-011). |
-| TEST-071 | No test, seed, fixture, or recording contains curriculum text, research notes, or a production export. The mirror guard and a repository grep for the private marker run in CI; a human check for curriculum content is part of the PR definition of done (`../stories/epics.md`). |
+| TEST-071 | No test, seed, fixture, or recording contains curriculum text, research notes, or a production export. The mirror guard and a grep for the private marker over the mirror dry-run tree run in CI; a human check for curriculum content is part of the PR definition of done (`../stories/epics.md`). |
 | TEST-072 | Recorded AI outputs under `evals/recordings/` are produced from synthetic fixtures only and are reviewed before commit like any other file in the private repo. |
 
 ## 11. CI gates
@@ -113,7 +114,7 @@ Status: written (Session 8). Owner: engineering. Decisions: D-020 (engine fixtur
 | unit: core, web | every PR | yes |
 | engine rule coverage manifest (TEST-001) | every PR | yes |
 | database: migrations from scratch, types drift, pgTAP | every PR | yes |
-| build (`pnpm --filter web build`) | every PR | yes |
+| build (`pnpm --filter @biscuit/web build`) | every PR | yes |
 | e2e `@smoke` (TEST-042) | every PR | yes |
 | secret scan, mirror guard (TEST-060) | every PR | yes |
 | full e2e, axe | nightly, before demo checkpoints | opens an issue |

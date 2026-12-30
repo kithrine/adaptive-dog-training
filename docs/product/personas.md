@@ -9,7 +9,7 @@ Personas are used to test every flow and every piece of copy. Each persona maps 
 - 29, apartment, works hybrid. Just adopted Bailey, an 11-week-old Labrador. Never owned a dog.
 - Woke up thinking "the puppy peed on the carpet again" and "I have no idea what I should be teaching him."
 - Has read three contradictory articles and one Reddit thread. Overwhelmed. Highly motivated. Will spend 20 minutes a day if told exactly what to do.
-- Owner tier: **first-time**. Needs heavy technique coaching, small stage steps, 1–2 skills at a time, clear "you are doing this right" signals.
+- Owner tier: **first-time**. Needs heavy technique coaching, small stage steps, fewer skills at a time, clear "you are doing this right" signals.
 - Wants to feel: "this app gets my dog." Converts to paid when she can see tomorrow changing based on today.
 - Biggest risk of abandoning: a day with no visible progress and no explanation.
 
@@ -24,13 +24,13 @@ Personas are used to test every flow and every piece of copy. Each persona maps 
 
 - 35, suburban, had a dog growing up and took one puppy class. New puppy Milo, 14 weeks, plus an older dog.
 - Knows what a marker is. Struggles with proofing and generalization ("he does it in the kitchen and nowhere else").
-- Owner tier: **intermediate**. Standard thresholds, 2–3 concurrent skills, coaching as needed.
+- Owner tier: **intermediate**. Standard thresholds, a standard number of concurrent skills, coaching as needed.
 - Wants efficiency and the 3 D's made explicit. Will stay long term for tricks and advanced obedience if the product keeps offering next steps.
 
 ## P4 — Dan, experienced owner (secondary, lower priority)
 
 - 52, rural, has trained multiple dogs, comfortable with shaping and distraction work. New working-breed puppy.
-- Owner tier: **experienced**. Larger steps, 3–4 skills, minimal hand-holding. Will be annoyed by over-explanation.
+- Owner tier: **experienced**. Larger steps, more concurrent skills, minimal hand-holding. Will be annoyed by over-explanation.
 - Validates that coaching depth scales down. Not the design center of MVP copy.
 
 ## Anti-persona — Excluded cases (must be routed, not served)

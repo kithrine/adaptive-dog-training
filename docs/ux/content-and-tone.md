@@ -30,7 +30,7 @@ Biscuit speaks as **"we"**: a small team of trainers who like your dog and have 
 | a tough session, not there yet | failure, regression (owner-facing), bad day for the dog |
 | professional (trainer, behavior consultant, veterinary behaviorist) | expert, specialist (too vague) |
 
-Banned terms in any generated or static copy (also enforced by AI-032): prong, pinch collar, e-collar, shock, alpha, alpha roll, dominance, pack leader, choke chain, scruff, "show him who's boss", "bad dog".
+Banned terms in any generated or static copy (the authoritative list is `ai.bannedTerms` in the engine config, enforced by the post-checks in `ai-orchestration.md` §5.3; this list mirrors it): prong, pinch collar, e-collar, shock, alpha, alpha roll, dominance, pack leader, choke chain, scruff, "show him who's boss", "bad dog".
 
 ## 3. Coaching response templates
 
@@ -38,11 +38,11 @@ The AI phrases; the engine decides (AI-001). Each response has three parts; the 
 
 | Situation (reason) | Acknowledge | Observe | Next |
 |---|---|---|---|
-| advance | "{k} of {n} at {distance}. That's where we wanted to be." | "Three sessions at this level means {dog} understands it here." | "Tomorrow we add a little {activeD}. Same room, same rewards." |
+| advance | "{k} of {n} at {distance}. That's where we wanted to be." | "A run of solid sessions at this level means {dog} understands it here." | "Tomorrow we add a little {activeD}. Same room, same rewards." |
 | maintain, high band | "{k} of {n}. Solid." | "Consistency is what turns this into a habit." | "One or two more like this and we'll make it a bit harder." |
 | maintain, mid band | "{k} of {n}. Normal for this stage." | "{dog} has the idea; the reliability comes with reps." | "Tomorrow we keep it the same and vary the order a little." |
 | simplify | "A tough one. {k} of {n} happens." | "When it drops like this, the step was a bit big, not the dog." | "Tomorrow we make it easier so {dog} can win again, then build back up." |
-| partial (attempts ≥ 3) | "You got {attempts} reps in. That counts." | "{successes} of them worked, which tells us plenty." | "{next}" |
+| partial (attempts ≥ `signals.minAttemptsForSignal`) | "You got {attempts} reps in. That counts." | "{successes} of them worked, which tells us plenty." | "{next}" |
 | no / few attempts, no_time | "Life happens. No training day is lost for good." | "{dog} won't forget what you've built." | "Tomorrow picks up where you left off." |
 | no / dog_unwell | "Rest is the right call." | "Take it easy today; check with your vet if it continues." | "We'll keep tomorrow light." |
 | biology_gated | "Not quite yet, and that's expected." | "At {age} weeks, {dog}'s body isn't ready for this step; it's not a training problem." | "We keep the routine and try again around {unlockAge} weeks." |
@@ -56,7 +56,7 @@ Follow-up question phrasing by trigger: low_success_unknown_cause → "What got 
 
 ## 4. Day-level coach note (Today screen)
 
-One to three sentences: yesterday's headline, today's focus, one routine reminder if relevant. Template: "{yesterdayHeadline}, so today we {todayFocus}. {routineLine}". Examples: "Yesterday's recall was strong, so today we add a little distance and keep sit easy. Potty stays on the 90-minute schedule." / "A quieter day yesterday. Today is short on purpose: two easy sessions to get {dog} winning again."
+One to three sentences: yesterday's headline, today's focus, one routine reminder if relevant. Template: "{yesterdayHeadline}, so today we {todayFocus}. {routineLine}". Examples: "Yesterday's recall was strong, so today we add a little distance and keep sit easy. Potty stays on the potty schedule." / "A quieter day yesterday. Today is short on purpose: two easy sessions to get {dog} winning again."
 
 ## 5. Status sentences (Progress)
 
@@ -82,7 +82,7 @@ One to three sentences: yesterday's headline, today's focus, one routine reminde
 | Cue question | "Out of {n} tries, how many times did {dog} {verb}?" |
 | Partly steppers | "Reps you got through" / "Of those, {verb}" |
 | No question | "How many reps did you manage, if any?" |
-| What happened (Partly) | title "What happened?", helper "The more you tell us, the better tomorrow's plan. What stopped the session, and what was {dog} doing?" |
+| What happened (Partly) | title "What happened?", helper "The more you tell us, the better tomorrow's agenda. What stopped the session, and what was {dog} doing?" |
 | What happened (No) | title "What got in the way?", helper "No judgment. Knowing why helps us make tomorrow fit real life." |
 | Difficulty | "Too hard" / "About right" / "Too easy" |
 | Notes placeholder | "Anything to add? e.g. got distracted by the cat" |
@@ -100,7 +100,7 @@ One to three sentences: yesterday's headline, today's focus, one routine reminde
 | Safety footer | "Stop if {dog} seems scared, in pain, or growls. Ask us or a professional." |
 | Escalation A title | "This needs more than an app." |
 | Escalation B title | "We won't work on {concernLabel} in the app" |
-| Delete account | "Delete {owner}'s account" → "This removes {dog}'s history in 30 days and cancels your subscription. Type DELETE to confirm." |
+| Delete account | "Delete your account" → "This removes {dog}'s history in 30 days and cancels your subscription. Type DELETE to confirm." |
 
 Concern labels (owner-facing, SAF-003): human_aggression → "aggression toward people"; dog_aggression → "aggression toward other dogs"; resource_guarding → "guarding food or things"; separation_distress → "distress when alone"; severe_fear → "intense fear"; vet_behavioral → "behavior your vet is treating".
 

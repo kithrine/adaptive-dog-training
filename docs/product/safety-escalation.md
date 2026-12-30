@@ -89,7 +89,7 @@ Static, no endorsement, three lines with links to the organizations' own directo
 
 | ID | Rule |
 |---|---|
-| SAF-050 | At onboarding completion, before the Training Path, the user accepts: Biscuit provides general training guidance, is not a veterinarian or behaviorist, and is not a substitute for professional help; stop any exercise if the dog shows fear, pain, or aggression; children must be supervised around dogs during training. Acceptance is stored with the disclaimer version (SEC-032). |
+| SAF-050 | On the Create account screen at the end of onboarding (after the Training Path, D-066), the user accepts: Biscuit provides general training guidance, is not a veterinarian or behaviorist, and is not a substitute for professional help; stop any exercise if the dog shows fear, pain, or aggression; children must be supervised around dogs during training. Acceptance is stored with the disclaimer version (SEC-032). |
 | SAF-051 | Every exercise screen carries a one-line footer: "Stop if {dog} seems scared, in pain, or growls. Ask us or a professional." |
 | SAF-052 | Coaching responses MUST never contradict the disclaimers (AI-031 post-check includes the banned-terms list; D-008). |
 

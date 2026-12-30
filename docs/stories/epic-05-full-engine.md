@@ -8,7 +8,7 @@ References (private): `../../packages/core/docs/adaptive-engine-spec.md`, `../..
 
 - Given window data, then confidence is computed per ENG §6.2 with the config weights (latency weight 0 in MVP, D-034) and stored with components.
 - Given advance conditions met on success but confidence below `advanceConfidence`, then the decision is `maintain` with reason input `confidence` (ENG-042, PE-020).
-- Given the Puppy A / Puppy C example in `priority-engine.md` §4, then the fixture reproduces 85 vs 61 within rounding.
+- Given the Puppy A / Puppy C example in `priority-engine.md` §4, then the fixture reproduces the §4 worked example within rounding.
 
 Refs: ENG-042, PE-020..022, D-019, D-034.
 

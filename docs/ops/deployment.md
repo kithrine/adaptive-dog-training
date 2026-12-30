@@ -36,7 +36,7 @@ after deploy         Sentry release = commit sha · /api/health smoke · alerts 
 | DEP-007 | Crons are declared in `apps/web/vercel.ts` and are scheduled only on the production deployment; Vercel does not schedule crons for previews. Cron routes are exercised on previews and locally by invoking them with the bearer token (`runbook.md` RUN-030) and are verified on production before launch while production has no users (Epic 11). |
 | DEP-008 | Rollback for an application regression is Vercel Instant Rollback to the previous production deployment (or a redeploy of the previous commit), followed the same day by a revert PR so `main` matches what is live. Database changes are never rolled back; a corrective forward migration is written (`runbook.md` RUN-012). |
 | DEP-009 | The Sentry release name and the `x-biscuit-release` response header both equal the short commit sha from `VERCEL_GIT_COMMIT_SHA`. Source maps are uploaded during the Vercel build. A bug report from a phone can therefore be matched to a deploy. |
-| DEP-010 | `mirror-public.yml` runs on every push to `main`. A mirror failure is an alert, not a production blocker; the fix is a follow-up PR. The deploy key is the only writer of the public repository; nobody pushes to the `public` remote by hand (ARC-007, R-13). |
+| DEP-010 | `mirror-public.yml` runs on every push to `main`. A mirror failure is an alert, not a production blocker; the fix is a follow-up PR. The deploy key is the only writer of the public repository; nobody pushes to the `public` remote by hand except Kit inside the RUN-080 and RUN-081 incident procedures (ARC-007, R-13). |
 | DEP-011 | A hotfix follows the same path as any change (branch, PR, CI, squash-merge). CI may be reduced to the required checks but never skipped. If production is down and CI is the bottleneck, roll back first (DEP-008), then fix on a branch. |
 | DEP-012 | Docs-only changes do not trigger an app build: the Vercel "Ignored Build Step" exits 0 when the diff touches only `docs/**`, `content/**`, or `*.md` at the root. The mirror still runs so public docs stay current. |
 | DEP-013 | Production exists from Epic 1 with no users so that the pipeline is real from the first story. Until launch it holds only Kit's test accounts and is treated as production anyway (no shortcuts, no shared secrets). |
@@ -51,12 +51,12 @@ One Vercel project, connected to the private GitHub repository `kithrine/biscuit
 | Framework preset | Next.js |
 | Node.js version | the LTS pinned in `.nvmrc` (`environments-and-config.md` §7) |
 | Install command | `pnpm install --frozen-lockfile` (run from the repo root; Vercel detects the workspace) |
-| Build command | `pnpm --filter web build` (`@biscuit/core` is built through the workspace; Next.js `transpilePackages` includes it) |
+| Build command | `pnpm --filter @biscuit/web build` (`@biscuit/core` is consumed as TypeScript source through Next.js `transpilePackages`; it has no build artifact) |
 | Production branch | `main` |
 | Ignored Build Step | script in `apps/web/scripts/vercel-ignore.sh` implementing DEP-012 |
 | Deployment Protection | Vercel Authentication on previews (DEP-006) |
 | Functions | Node.js runtime, Fluid Compute (ARC-004); max duration raised for `/api/cron/*` routes in `vercel.ts` |
-| Crons | `/api/cron/agendas` hourly, `/api/cron/reminders` every 15 min, `/api/cron/purge` daily, `/api/cron/progress-audit` nightly (API §8), each with `CRON_SECRET` (SEC-012) |
+| Crons | `/api/cron/purge` daily and `/api/cron/progress-audit` nightly from Epic 1 (the two daily crons Hobby allows); `/api/cron/agendas` hourly from Epic 4 and `/api/cron/reminders` every 15 min from Epic 10, both on Pro (§5); each with `CRON_SECRET` (SEC-012). Until the agendas cron exists, Today generates on demand (ARC 3.2). |
 | Environment variables | per environment, see `environments-and-config.md` §3; system variables exposed (`VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`) |
 | Domains | `*.vercel.app` until the custom domain is bought (launch task); `APP_URL` follows the domain |
 
@@ -81,7 +81,7 @@ Dependency updates arrive as grouped weekly Dependabot pull requests and go thro
 | Sentry | Developer (free) | Team when the free event quota is exceeded | 5k errors a month covers pre-launch and early users. |
 | PostHog | Free | Free | Generous event quota; no session recording (OBS-008). |
 | Resend | Free | Pro when the daily email limit binds | Weekly summaries are P1. |
-| AI Gateway | usage-based | usage-based | Bounded by `ai.globalDailyUsd` (AI-053) and per-key spend limits (ENV-008). |
+| AI Gateway | usage-based | usage-based | Bounded by `ai.globalDailyUsd` (AI-053) and per-key spend limits (ENV-007). |
 | Stripe | per transaction | per transaction | Stripe Tax adds a per-transaction fee; accepted (D-048). |
 | Domain | none | one domain at launch | `APP_URL`, Supabase redirect allowlist, Stripe redirect URLs, and VAPID subject change with it. |
 
@@ -89,7 +89,7 @@ Verify plan limits against the vendors' current pricing pages when each step is 
 
 ## 6. First production deploy (Epic 1) and launch (Epic 11)
 
-Epic 1 (S-01-06) sets up: the Vercel project and its environment variables; both Supabase projects with Auth providers enabled identically (ENV-010); the GitHub Environments and secrets; branch protection on `main`; the four crons; the Ignored Build Step; and one end-to-end run of the pipeline (branch → preview → merge → production → mirror) with a visible release header.
+Epic 1 (S-01-06) sets up: the Vercel project and its environment variables; both Supabase projects with Auth providers enabled identically (ENV-010); the GitHub Environments and secrets; branch protection on `main`; the two daily crons (purge, progress-audit; the hourly and 15-minute crons arrive with Epics 4 and 10 on Pro); the Ignored Build Step; and one end-to-end run of the pipeline (branch → preview → merge → production → mirror) with a visible release header.
 
 Epic 11 (S-11-06) adds before launch: Supabase production on Pro with daily backups confirmed, one backup restore exercised on production while it has no users, and the dump-and-restore drill done (RUN-102); the custom domain and every URL that depends on it; Stripe live keys and the live webhook endpoint; Sentry alert rules and cron monitors live (observability.md §5); the uptime monitor on `/api/health`; the security checklist (`../architecture/security-and-privacy.md` §7) with evidence linked in the PR.
 

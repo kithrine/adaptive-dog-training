@@ -231,7 +231,7 @@ Compare the Stripe subscription with the `subscriptions` row for the user. Resen
 
 1. Open the Actions run on the private repo. Common causes: `PUBLIC_MIRROR_DEPLOY_KEY` missing or revoked, the public repo's `main` moved (someone pushed to it), or a transient clone failure.
 2. Key problem: regenerate the deploy key pair (RUN-020 row), set the public half as a deploy key with write on `kithrine/adaptive-dog-training` and the private half as the secret. Public `main` moved: nobody should push there; reset it to the last mirror commit and re-run.
-3. Re-run with `workflow_dispatch`. Verify the public repo shows the latest subject line and the top level is still `.gitattributes .gitignore AGENTS.md CLAUDE.md README.md RULES.md docs` plus `apps`, `package.json`, `pnpm-workspace.yaml`, `LICENSE` once they exist.
+3. Re-run with `workflow_dispatch`. Verify the public repo shows the latest subject line and the top level is still `.gitattributes .gitignore AGENTS.md CLAUDE.md README.md RULES.md docs` plus `apps`, `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, the root tool configs listed in ARC-007, and `LICENSE` once they exist.
 
 ### RUN-081 Private content reached the public repository (S1)
 
@@ -287,7 +287,7 @@ Rotate secrets due for review (RUN-020); review who has access to GitHub, Vercel
 When: an owner or trainer reports that the app recommended something unsafe or the AI text was wrong or off-tone.
 
 1. Get the agenda item id or the approximate time and dog; find the `correlation_id`, `agendas.trace`, the `agenda_items.coaching` payload, and the `ai_calls` rows.
-2. Classify: engine decision (a rule produced the item; check the framework stage text and the trace), AI text (post-checks should have caught banned terms, AI-032), or escalation miss (a screen should have fired, SEC-030).
+2. Classify: engine decision (a rule produced the item; check the framework stage text and the trace), AI text (post-checks should have caught banned terms, `ai-orchestration.md` §5.3), or escalation miss (a screen should have fired, SEC-030).
 3. If AI text is at fault and could recur, disable the coaching job (RUN-051, per-job) until the fix is deployed; add the case to the golden eval (TEST-034).
 4. If a framework stage is at fault, publish a corrected version (RUN-041) and record it in `content/research/<skill>.md` for the trainer reviewer.
 5. If an excluded concern was missed, treat as S1: review the screening questions (`../product/safety-escalation.md`) and the note-interpretation routing, fix, and record the incident.

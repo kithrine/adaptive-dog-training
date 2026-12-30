@@ -33,24 +33,24 @@ packages/core/                       PRIVATE  @biscuit/core: engine, schemas, co
 content/                             GITIGNORED  curriculum research and framework JSON (only content/README.md is tracked)
 .github/workflows/                   ci.yml, db-migrate.yml, mirror-public.yml, nightly.yml (private repo only)
 .github/pull_request_template.md     the PR checklist
-.claude/settings.json                Claude Code permissions (denies pushing to the public remote)
+.claude/                             Claude Code permissions and the PreToolUse hook that blocks pushes to the public remote, force pushes, and --no-verify
 ```
 
-Two remotes: `origin` is the private source of truth `kithrine/biscuit`; `public` is `kithrine/adaptive-dog-training`, written only by the mirror workflow. You never push to `public`.
+Two remotes: `origin` is the private source of truth `kithrine/biscuit`; `public` is `kithrine/adaptive-dog-training`, written only by the mirror workflow. You never push to `public`. The mirror is a showcase, not a buildable checkout: `@biscuit/core` is a workspace dependency that does not exist there.
 
-Paths in `architecture.md` and `tech-stack.md` that say `src/engine`, `src/ai`, `src/db` predate the workspace split (D-056): the engine, schemas, config, and AI jobs live in `packages/core/src/`; the app's database, billing, and UI code live in `apps/web/src/`. Section 2 of `architecture.md` is the authoritative layout.
+Section 2 of `architecture.md` is the authoritative layout: the engine, schemas, config, and AI jobs live in `packages/core/src/`; the app's database, billing, and UI code live in `apps/web/src/`.
 
 ## 4. The story loop (one story per pull request, D-079)
 
 1. **Pick** the next story in order from `docs/stories/epics.md`. Respect `Depends on`. Do not start the next epic until Kit has approved the current epic's demo checkpoint (D-071). Epic 12 (curriculum) runs in parallel from Epic 2 and is Kit's unless Kit assigns research to you.
 2. **Branch** from a fresh `origin/main`: `story/S-EE-NN-short-slug` (docs: `docs/<slug>`, fixes: `fix/<slug>`, chores: `chore/<slug>`).
-3. **Plan** in the PR description before coding when the story is M or L: files to touch, tests to write, open questions resolved by which doc. Open the PR as a draft early; CI runs on every push.
-4. **Test first** for logic: engine behavior starts as a fixture or property test tagged with the rule ids it covers (TEST-001); app logic starts as a unit or integration test; schema changes start with the pgTAP assertions they must satisfy. UI gets component tests for branching behavior and an e2e update when a flow changes.
+3. **Plan** in the PR description before coding when the story is M or L: files to touch, tests to write, open questions resolved by which doc. Open the PR as a draft early; CI runs on every push. Until S-01-06 lands CI, the merge gate is the pasted local check summary in the PR; RULE-060 still applies.
+4. **Test first** for logic: engine behavior starts as a fixture or property test tagged with the rule ids it covers by a `// @rule ENG-020 ENG-021` comment on the line above `it(` (TEST-001); app logic starts as a unit or integration test; schema changes start with the pgTAP assertions they must satisfy. UI gets component tests for branching behavior and an e2e update when a flow changes.
 5. **Implement** to the story's acceptance criteria, nothing more. Scope you notice but were not asked for becomes a note in the PR or a new story proposal, not code.
 6. **Verify locally** before every push: `pnpm lint`, `pnpm typecheck`, `pnpm test`; `pnpm test:db` when migrations, policies, or functions changed; `pnpm e2e --grep @smoke` when a flow changed; `pnpm core:coverage` when engine code changed. Never claim a check passed that you did not run; paste the summary line in the PR.
 7. **Commit** as often as useful with messages of the form `type(scope): summary` (`feat`, `fix`, `docs`, `test`, `chore`, `refactor`) and a body that says why. The story id appears in the PR title: `S-04-05 feedback sheet (Yes)`.
 8. **Push and open the PR** against `main` of `origin` using `.github/pull_request_template.md`. Wait for CI; fix failures on the same branch.
-9. **Merge** by squash when CI is green, with `--delete-branch`, and sync local `main`. **Exception**: the demo checkpoint story of each epic is not merged until Kit approves in the PR; post the preview URL and the five-minute script and stop.
+9. **Merge** by squash when CI is green: `gh pr merge <n> --squash --delete-branch --subject "S-EE-NN <title>"` so the squash subject equals the PR title (it becomes the public mirror's commit subject), then sync local `main`. **Exception**: the demo checkpoint story of each epic is not merged until Kit approves in the PR; post the preview URL and the five-minute script and stop.
 10. **Close the loop**: if behavior changed, the owning doc changed in the same PR; if a decision was made, it is in the decision log; `docs/README.md` statuses are current. Then pick the next story.
 
 Keep one PR open at a time (DEP-002): previews share the staging database.
@@ -67,7 +67,7 @@ Keep one PR open at a time (DEP-002): previews share the staging database.
 
 **App (`apps/web/src`)**. Server components by default; client components for interaction. Server actions validate with Zod before any database call (SEC-004). Secrets are read only through `src/config/env.ts` (ENV-001). Correlation id on every entry point (OBS-001). `today` is computed in the owner's timezone (TS-007). Units are tagged and converted in one place (TS-006).
 
-**UI and copy**. Mobile first, three tabs, tokens from `docs/ux/visual-design-reference.md`, shadcn components themed once. Copy comes from `docs/ux/content-and-tone.md`: "we" voice, no emoji, no exclamation marks, no banned terms, no shaming. Any new user-facing string that is not in that document gets added there in the same PR. Analytics events carry ids only (SEC-045). Touch targets 44 px (NFR-009).
+**UI and copy**. Mobile first, three tabs, tokens from `docs/ux/visual-design-reference.md`, shadcn components themed once. Copy comes from `docs/ux/content-and-tone.md`: "we" voice, no emoji, no exclamation marks, no banned terms, no shaming. Any new user-facing string that is not in that document gets added there in the same PR; scaffold placeholders before Epic 3 are exempt from the entry requirement but still follow the voice rules. Analytics events carry ids only (SEC-045). Touch targets 44 px (NFR-009).
 
 **Operations (`.github`, `vercel.ts`, `docs/ops`)**. Follow `deployment.md`, `environments-and-config.md`, `observability.md`, `testing-strategy.md`. Thresholds in `src/ops/health.ts` with a comment per number. Every alert maps to a runbook procedure; if you add an alert, add the procedure.
 
@@ -88,22 +88,23 @@ When you ask: one question per message where possible, two to four options, the 
 ## 7. Privacy and secrecy, in practice
 
 - `content/*` is gitignored except its README. Before every commit, `git status` must show nothing under `content/` beyond that README. Never add a negation rule.
-- Private docs in `packages/core/docs/` start with an HTML comment marker (the exact string is the one the guard in `.github/workflows/mirror-public.yml` greps for; do not write it anywhere outside `packages/core`). Public docs and PR text reference them by path and rule id; they do not quote their numbers, thresholds, weights, stage text, or prompt text. The mirror guard fails the push if the marker or `packages/` or `content/` reaches the mirror; do not rely on it, write as if it did not exist.
+- Private docs in `packages/core/docs/` start with an HTML comment marker (the exact string is the one the guard in `.github/workflows/mirror-public.yml` greps for; do not write it anywhere outside `packages/core` and the mirror workflow). Public docs and PR text reference them by path and rule id; they do not quote their numbers, thresholds, weights, stage text, or prompt text. The mirror guard fails the push if the marker or `packages/` or `content/` reaches the mirror; do not rely on it, write as if it did not exist.
 - PR titles and descriptions are public in spirit: they appear in the mirrored commit subject. No engine numbers, no curriculum detail, no secrets, no user data.
 - No secret value in any file, log, test, screenshot, or message. `.env.example` has names only. If you see a secret where it should not be, stop and follow `docs/ops/runbook.md` RUN-021.
 - No user free text, email, or name in logs, analytics, Sentry, fixtures, or docs (OBS-002, SEC-045). Kit's own email address does not appear in the repository either.
 
 ## 8. Git and GitHub mechanics
 
-- Remotes: `origin` → private. `public` → never pushed; `.claude/settings.json` denies it and the mirror workflow is the only writer.
+- Remotes: `origin` → private. `public` → never pushed; the mirror workflow is the only writer. Three layers enforce it on every clone: run `git remote set-url --push public DISABLED` once after cloning; `.claude/hooks/guard-git-push.js` (a PreToolUse hook for the Bash and PowerShell tools) blocks pushes to `public`, force pushes, `+` refspecs, and `--no-verify`; the deny rules in `.claude/settings.json` are the fallback. `node .claude/hooks/guard-git-push.test.js` verifies the hook.
 - Always branch from a fresh `origin/main` (`git fetch origin && git checkout -b <branch> origin/main`). Never commit on `main`. Never force-push. Never rewrite history on a shared branch.
 - Squash-merge with `gh pr merge <n> --squash --delete-branch`; then `git checkout main && git fetch origin && git reset --hard origin/main`.
 - OneDrive syncs this folder on Kit's machine and sometimes locks `.git/index` ("unable to write new index file"). Retry the git command after a couple of seconds; a small retry wrapper in your shell is fine. Do not disable OneDrive or move the repo without asking.
 - Line endings are LF (`.gitattributes`); do not commit CRLF.
+- The pre-commit hook (simple-git-hooks) runs lint-staged (Prettier and ESLint on staged files) and a staged-path guard that rejects anything under `content/` except its README and the private marker outside `packages/core` and the mirror workflow. `--no-verify` is blocked by the PreToolUse hook.
 - Commit trailers: include the `Co-Authored-By` line your harness provides. Do not add other attribution.
 - After the first production deploy exists, never run migrations or scripts against production from a laptop except by the runbook procedure that says so (DEP-004, ENV-011).
 
-## 9. Scripts the workspace provides (created by S-01-01, kept current)
+## 9. Scripts the workspace provides (each lands with the story that first needs it; S-01-01 creates `dev`, `build`, `lint`, `typecheck`, `test`)
 
 | Script | What |
 |---|---|

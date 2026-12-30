@@ -18,16 +18,16 @@ Timing target: Tier 1 under 30 seconds on a phone (FR-072). Tier 3 MUST NOT appe
 
 ## 3. The success rating
 
-The original framework thresholds are written in success-rate terms (for example "80% over the last 3 sessions"), while the original feedback design was a 1–5 star rating. A star rating is a feeling; a success rate is a count. They are not interchangeable, and this gap is risk R-06.
+The original framework thresholds are written in success-rate terms (for example "a success rate over a window of sessions"), while the original feedback design was a 1–5 star rating. A star rating is a feeling; a success rate is a count. They are not interchangeable, and this gap is risk R-06.
 
 **The Tier 1 question is defined by the skill's framework measurement type (D-033).** A single global widget cannot serve "out of ten tries" and "accidents today" at once.
 
 | Measurement type | Skills | Tier 1 question | Stored |
 |---|---|---|---|
 | `cue_progression` | recall, sit/down/stay, tricks, foundations components | "Out of N tries, how many did {dog} get?" N = the exercise's repetitions; quick-pick row 0..N (one tap) | success = k/N, precision `counted` |
-| `interval_progression` | leash walking | "How much of the walk was the leash loose?" hardly any / under half / about half / most / almost all | 0.1 / 0.3 / 0.5 / 0.75 / 0.95, precision `banded` |
+| `interval_progression` | leash walking | "How much of the walk was the leash loose?" hardly any / under half / about half / most / almost all | band values from the framework's `bands`, precision `banded` |
 | `management_count` | potty, jumping, barking | The skill's own count: "Accidents today?", "Jumps per greeting?", "Attention barks today?" | framework score function over count vs baseline/target, precision `counted` |
-| `exposure_checklist` | socialization | "How did {dog} react?" relaxed / neutral / worried / fearful | 1.0 / 0.75 / 0.3 / 0.0; `fearful` also raises a fear signal |
+| `exposure_checklist` | socialization | "How did {dog} react?" relaxed / neutral / worried / fearful | values from the framework's `reactions`; `fearful` also raises a fear signal |
 
 The stored value is always a success proportion (0–1) with a `precision` flag so the engine can weight banded data below counted data (`../../packages/core/docs/engine-config.md` `signals.bandedWeight`). "Completed: no" MUST NOT produce a success value; it is a skip signal with a reason.
 
@@ -51,7 +51,7 @@ Environment count feeds the confidence score (`../../packages/core/docs/priority
 The response shown after feedback (FR-080) MUST follow this shape:
 
 1. **Acknowledge** the result in one sentence, matched to the rating (no false praise for a 10% session).
-2. **Observe** one specific thing, drawn from the framework's coaching guidance for the matched problem, or from the reason object (e.g., "Three sessions at 80% or better means Bailey is ready for more distance").
+2. **Observe** one specific thing, drawn from the framework's coaching guidance for the matched problem, or from the reason object (e.g., "A run of solid sessions means Bailey is ready for more distance").
 3. **Next** what changes tomorrow and why, in one sentence, from the reason object.
 4. Optionally the Tier 3 question.
 
@@ -64,4 +64,4 @@ The AI phrases; the engine decides. If the AI is unavailable, the same four part
 
 - **Tally**: on cue-skill exercises, an opt-in rep tally (Came / Didn't) can capture successes and attempts live. The toggle is remembered per owner and off by default. When on, the Tier 1 question is pre-filled and the owner confirms or adjusts.
 - **Partly / No**: the sheet asks reps attempted (0 allowed) and, if above 0, reps that succeeded; "what happened?" becomes the main question with quick-reason chips (distracted, lost interest, ran out of time, too excited, scared of something; for No: no time, seemed unwell, too distracted to start, did not understand the exercise) plus free text. Chips map to skip reasons and note signals.
-- **Engine rule**: attempts ≥ `signals.minAttemptsForSignal` (default 3) produce a counted success signal regardless of the Yes / Partly / No label; fewer attempts are recorded as a skip with reason and the note is still interpreted. This supersedes the earlier "No produces no signal" wording.
+- **Engine rule**: attempts ≥ `signals.minAttemptsForSignal` produce a counted success signal regardless of the Yes / Partly / No label; fewer attempts are recorded as a skip with reason and the note is still interpreted. This supersedes the earlier "No produces no signal" wording.

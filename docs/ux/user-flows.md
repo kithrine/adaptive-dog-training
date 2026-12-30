@@ -7,9 +7,9 @@ Status: written (Session 6). Owner: product + design. Flow IDs: `UF-`. Each flow
 1. Welcome → Start. An anonymous Supabase session is created (D-066).
 2. Dog basics: name, breed (search with "mixed/unknown"), age (DOB or "about N weeks/months"), sex, spay/neuter, when acquired. Written to `dogs` under the anonymous user.
 3. Owner and time: trained a dog before (never / once or a class / several), minutes per day (10 / 20 / 30 / 45+), sessions per day (1–2 / 3–4 / 5+), equipment chips. Written to `profiles`.
-4. Safety screening S1–S7, one per screen (SAF §2). A yes on S1/S2 → **UF-7 Tier A** immediately. A yes on S3–S7 is noted and the Tier B card is shown at step 6.
+4. Safety screening S1–S7, one per screen (SAF §2). A yes on S1/S2 → **UF-7 Tier A** immediately. A yes on S3–S7 shows the Tier B card at the end of screening (SAF-012), before goals; the affected skills are absent from goal selection.
 5. Goals: multi-select chips grouped Foundations / Common challenges / Fun, excluded skills absent; ranking "pick your top 2" after selection. Written to `dog_goals`.
-6. Branch questions by age and goals (housing, yard, kids, prior attempts on selected goals, current behavior frequency for management tracks to set baselines). AI follow-up appears inline when a branch is ambiguous (FR-033). Tier B card here if applicable.
+6. Branch questions by age and goals (housing, yard, kids, prior attempts on selected goals, current behavior frequency for management tracks to set baselines). AI follow-up appears inline when a branch is ambiguous (FR-033).
 7. Engine runs (locks framework versions, first agenda, pre-renders today). Loading state: "Building {dog}'s path" with three short facts cycling (no fake progress bar).
 8. **Training Path** (full, D-063). Reads from the priority trace and reason objects. Exits: Begin Day 1; "Change goals" (back to step 5).
 9. Begin Day 1 → **Create account**: "Save {dog}'s path": email + password or Google. Links the anonymous session; no engine rerun. Disclaimer acceptance (SAF-050) is the checkbox on this screen.
