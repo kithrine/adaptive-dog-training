@@ -33,7 +33,7 @@ packages/core/                       PRIVATE  @biscuit/core: engine, schemas, co
 content/                             GITIGNORED  curriculum research and framework JSON (only content/README.md is tracked)
 .github/workflows/                   ci.yml, db-migrate.yml, mirror-public.yml, nightly.yml (private repo only)
 .github/pull_request_template.md     the PR checklist
-.claude/                             Claude Code permissions and the PreToolUse hook that blocks pushes to the public remote, force pushes, and --no-verify
+.claude/                             Claude Code permissions and the PreToolUse hook that blocks pushes to the public remote, force pushes, hook skipping, config and alias tricks, API writes to the mirror, and hand edits inside the git directory
 ```
 
 Two remotes: `origin` is the private source of truth `kithrine/biscuit`; `public` is `kithrine/adaptive-dog-training`, written only by the mirror workflow. You never push to `public`. The mirror is a showcase, not a buildable checkout: `@biscuit/core` is a workspace dependency that does not exist there.
@@ -95,7 +95,7 @@ When you ask: one question per message where possible, two to four options, the 
 
 ## 8. Git and GitHub mechanics
 
-- Remotes: `origin` → private. `public` → never pushed; the mirror workflow is the only writer. Three layers enforce it on every clone: run `git remote set-url --push public DISABLED` once after cloning; `.claude/hooks/guard-git-push.js` (a PreToolUse hook for the Bash and PowerShell tools) blocks pushes to `public`, force pushes, `+` refspecs, and `--no-verify`; the deny rules in `.claude/settings.json` are the fallback. `node .claude/hooks/guard-git-push.test.js` verifies the hook.
+- Remotes: `origin` → private. `public` → never pushed; the mirror workflow is the only writer. Three layers enforce it on every clone: run `git remote set-url --push public DISABLED` once after cloning; `.claude/hooks/guard-git-push.js` (a PreToolUse hook for the Bash, PowerShell, Edit, and Write tools) blocks pushes to any remote but `origin`, force pushes and `+` refspecs, `--no-verify` and other hook skipping, config, alias, and environment tricks that could redirect a push, cloning the mirror, GitHub API writes to it, and hand edits inside the git directory; it fails closed on variables in push arguments, so write branch names literally; the deny rules in `.claude/settings.json` are the fallback. `node .claude/hooks/guard-git-push.test.js` verifies the hook.
 - Always branch from a fresh `origin/main` (`git fetch origin && git checkout -b <branch> origin/main`). Never commit on `main`. Never force-push. Never rewrite history on a shared branch.
 - Squash-merge with `gh pr merge <n> --squash --delete-branch`; then `git checkout main && git fetch origin && git reset --hard origin/main`.
 - OneDrive syncs this folder on Kit's machine and sometimes locks `.git/index` ("unable to write new index file"). Retry the git command after a couple of seconds; a small retry wrapper in your shell is fine. Do not disable OneDrive or move the repo without asking.
