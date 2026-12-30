@@ -80,7 +80,7 @@ GitHub Actions secrets (not application variables): `SUPABASE_ACCESS_TOKEN`, `SU
 
 Prerequisites: Node.js LTS pinned in `.nvmrc` (use fnm or nvm), pnpm at the exact version in the root `package.json` `packageManager` field (install with `npm i -g pnpm@<version>` or the standalone installer; Corepack only on Node versions that bundle it), Docker Desktop, Supabase CLI, Stripe CLI, and optionally the Vercel CLI.
 
-1. Clone the private repository and run `pnpm install`. If you add the public mirror as a remote for inspection, disable its push URL at once: `git remote set-url --push public DISABLED`.
+1. Clone the private repository (on Kit's machine it lives inside OneDrive, D-082; keep the pnpm store at its default location outside OneDrive) and run `pnpm install`. If you add the public mirror as a remote for inspection, disable its push URL at once: `git remote set-url --push public DISABLED`.
 2. `supabase start` (first run pulls images). `supabase status -o env` prints the local URL and keys.
 3. Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the local Supabase values, a Stripe test secret key, and any string for `CRON_SECRET`. Generate a VAPID pair with `pnpm ops:vapid`.
 4. `supabase db reset` applies every migration and `seed.sql` (catalog tables and engine config version 1; never framework bodies, DM §7).
