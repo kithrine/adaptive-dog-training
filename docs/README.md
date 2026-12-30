@@ -44,7 +44,11 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | ux | `mockups/*.html` — standalone wireframes from the Session 6 brainstorm | written (Session 6) |
 | stories | `epics.md` — conventions, definition of done, twelve epics in build order, story index | written (Session 7) |
 | stories | `epic-01` … `epic-12` — stories with Given/When/Then acceptance criteria, references, sizes, and a demo checkpoint per epic | written (Session 7) |
-| ops | `deployment.md`, `environments-and-config.md`, `observability.md`, `testing-strategy.md`, `runbook.md` | planned (Session 8) |
+| ops | `deployment.md` — pipeline, DEP- rules, Vercel project, GitHub workflows, plans and cost, first deploy and launch | written (Session 8) |
+| ops | `environments-and-config.md` — local/preview/production matrix, Supabase projects, variable matrix, ENV- rules, local setup, config lifecycle, pinned versions | written (Session 8) |
+| ops | `observability.md` — signals, correlation id, log catalogue, alerts, routine review, telemetry privacy | written (Session 8) |
+| ops | `testing-strategy.md` — layers, engine fixtures and rule coverage, database policy tests, AI tests, end to end, performance, security, CI gates, test data | written (Session 8) |
+| ops | `runbook.md` — incident, deploy, secret, cron, content, AI, billing, mirror, database, routine, and safety procedures | written (Session 8) |
 | root | `AGENTS.md`, `RULES.md`, `CLAUDE.md` | planned (Session 9) |
 
 ## Public and private documents

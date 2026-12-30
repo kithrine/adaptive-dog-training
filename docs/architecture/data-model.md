@@ -260,3 +260,11 @@ Migrations seed `breeds`, `skill_groups`, `skills`, the first `engine_config_ver
 - `profiles.tally_mode` (enum off, on; default off) for the remembered rep-tally toggle (D-061).
 - `profiles.is_anonymous` is Supabase's own flag; `dogs`, `assessments`, `skill_progress`, and `agendas` MAY belong to an anonymous user until the account is linked (D-066); the purge job removes anonymous users with no activity for 7 days.
 - `agenda_items.raw_answer` carries `{ attempts, successes, source: "tally" | "reported" }` for cue skills, and `reason_chips text[]` is added for Partly / No reasons (D-062).
+
+## 10. Additions from Session 8 (operations)
+
+- `agendas.correlation_id uuid` and `ai_calls.correlation_id uuid`: the request correlation id (`../ops/observability.md` OBS-001) so a log line, a Sentry event, an engine trace, and the AI calls it caused share one key. Indexed on `ai_calls`.
+- **cron_runs** (pk `id`) — job (enum agendas, reminders, purge, progress_audit), started_at, finished_at nullable, status (enum running, ok, failed, resumed), processed int, cursor text nullable, error text nullable, release text. Written only by cron routes through the service role; `cursor` is where ARC-005 resumes; rows older than 90 days are removed by the purge cron. RLS: user none, admin read, service all.
+- `profiles.is_internal boolean default false`: marks the founder's test accounts in production so analytics and `ops_daily_health` can exclude them. Set by admin only; not user-writable.
+- `ops_daily_health` view: last-24-hour and 7-day aggregates described in `../ops/observability.md` OBS-009 (counts and sums only, no row-level data). Defined with `security_invoker` and readable through the admin policies.
+- `/api/health` reads nothing user-owned: it selects one row from `skills` to prove the database answers.

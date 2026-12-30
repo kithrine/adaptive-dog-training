@@ -2,7 +2,7 @@
 
 Goal: the four AI jobs behind one contract with structured output, post-checks, budgets, streaming coaching, pre-rendered exercises, note interpretation with safety routing, deterministic fallbacks, and a golden eval. Exit: coaching streams on a phone; a fault-injection demo shows every fallback.
 
-References (private): `packages/core/docs/ai-orchestration.md`, `packages/core/docs/engine-config.md` §6; public `../architecture/tech-stack.md`, `../ux/content-and-tone.md`.
+References (private): `../../packages/core/docs/ai-orchestration.md`, `../../packages/core/docs/engine-config.md` §6; public `../architecture/tech-stack.md`, `../ux/content-and-tone.md`.
 
 ## S-06-01 runAiJob contract (M)
 

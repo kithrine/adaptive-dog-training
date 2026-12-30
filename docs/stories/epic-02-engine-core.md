@@ -2,7 +2,7 @@
 
 Goal: the typed framework and config documents with validation, and the engine skeleton behind its final interface implementing the core rules, proven by the Puppy A / Puppy B fixtures, plus the command that imports frameworks from `content/`. Exit: a test report where Puppy A advances and Puppy B simplifies, and one framework imported from `content/frameworks/`.
 
-References (private): `packages/core/docs/framework-schema.md`, `packages/core/docs/engine-config.md`, `packages/core/docs/adaptive-engine-spec.md`, `packages/core/docs/progression-methodology.md`, `packages/core/docs/priority-engine.md`.
+References (private): `../../packages/core/docs/framework-schema.md`, `../../packages/core/docs/engine-config.md`, `../../packages/core/docs/adaptive-engine-spec.md`, `../../packages/core/docs/progression-methodology.md`, `../../packages/core/docs/priority-engine.md`.
 
 ## S-02-01 Framework schema and validation (M)
 

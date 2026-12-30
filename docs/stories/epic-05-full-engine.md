@@ -2,7 +2,7 @@
 
 Goal: every rule in the engine spec implemented behind the interface from Epic 02, with fixture coverage per rule, config versions publishable from admin, and progress rebuildable from history. Exit: a fixture report covering every ENG rule and a scripted scenario walkthrough on a seeded dog.
 
-References (private): `packages/core/docs/adaptive-engine-spec.md`, `packages/core/docs/engine-config.md`, `packages/core/docs/priority-engine.md`, `packages/core/docs/progression-methodology.md`; public `../architecture/data-model.md` §5.
+References (private): `../../packages/core/docs/adaptive-engine-spec.md`, `../../packages/core/docs/engine-config.md`, `../../packages/core/docs/priority-engine.md`, `../../packages/core/docs/progression-methodology.md`; public `../architecture/data-model.md` §5.
 
 ## S-05-01 Confidence (M)
 
