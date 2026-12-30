@@ -17,7 +17,7 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | planning | `project-brief.md` — vision, scope, business model, success metrics | written (Session 0) |
 | planning | `decision-log.md` — every product/architecture decision with ID and date | written, append-only |
 | planning | `risks.md` — risk register | written (Session 0) |
-| planning | `roadmap.md` — phases and launch gates | written (Session 0) |
+| planning | `roadmap.md` — phases and launch gates | written (Session 0); curriculum workstream runs before implementation (D-083, 2026-12-29) |
 | product | `prd.md` — product requirements | written (Session 0) |
 | product | `personas.md` — primary/secondary users | written (Session 0) |
 | **private** core | `../packages/core/docs/progression-methodology.md` — 3 D's, learning phases, adaptation rules, agenda constraints | written (Session 0) |
@@ -42,8 +42,8 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | ux | `visual-design-reference.md` — tokens, type, color, components, dark mode, shadcn mapping | written (Session 6) |
 | ux | `content-and-tone.md` — voice, vocabulary, coaching templates, microcopy, banned terms | written (Session 6) |
 | ux | `mockups/*.html` — standalone wireframes from the Session 6 brainstorm | written (Session 6) |
-| stories | `epics.md` — conventions, definition of done, twelve epics in build order, story index | written (Session 7) |
-| stories | `epic-01` … `epic-12` — stories with Given/When/Then acceptance criteria, references, sizes, and a demo checkpoint per epic | written (Session 7) |
+| stories | `epics.md` — conventions, definition of done, twelve epics in build order, story index | written (Session 7); build order amended, Epic 12 first (D-083, 2026-12-29) |
+| stories | `epic-01` … `epic-12` — stories with Given/When/Then acceptance criteria, references, sizes, and a demo checkpoint per epic | written (Session 7); epic-12 runs first, with S-12-00, S-12-14, and S-12-15 added (D-083, D-084, 2026-12-29) |
 | ops | `deployment.md` — pipeline, DEP- rules, Vercel project, GitHub workflows, plans and cost, first deploy and launch | written (Session 8) |
 | ops | `environments-and-config.md` — local/preview/production matrix, Supabase projects, variable matrix, ENV- rules, local setup, config lifecycle, pinned versions | written (Session 8) |
 | ops | `observability.md` — signals, correlation id, log catalogue, alerts, routine review, telemetry privacy | written (Session 8) |

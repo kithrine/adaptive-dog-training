@@ -1,19 +1,19 @@
 # Epics and Build Order
 
-Status: written (Session 7). Owner: product + engineering. Decisions: D-070 (walking skeleton first), D-071 (demo checkpoint per epic). Story IDs are `S-EE-NN` and live in `epic-EE-*.md`.
+Status: written (Session 7). Owner: product + engineering. Decisions: D-070 (walking skeleton first), D-071 (demo checkpoint per epic), D-083 (research first; amends the timing in D-070), D-084 (advanced behavior in the research scope). Story IDs are `S-EE-NN` and live in `epic-EE-*.md`.
 
 ## Conventions
 
 - **Story shape**: title; "As a … I want … so that …"; acceptance criteria as Given / When / Then bullets; references to requirement IDs (`FR-`, `NFR-`, `UX-`, `UF-`, `SAF-`, `FM-`, `API-`, `DM-`, `ARC-`, `TS-`, `AI-`, and the private `ENG-`, `CFG-`, `FS-`, `PM-`, `PE-`); size S (≤ half a day for the agent), M (≈ 1 day), L (2–3 days; split if larger); dependencies. Stories within an epic run in numeric order unless a `Depends on` line says otherwise.
 - **Definition of done** (every story): acceptance criteria demonstrated; unit tests for logic and fixture tests for any engine rule touched; lint and typecheck clean; no literal engine numbers in code (CFG-001); docs updated if behavior changed, decision log entry if a decision changed; PR merged to `main` of the private repo (the mirror runs automatically); nothing from `content/` or `packages/core/docs` in the PR text.
 - **Epic exit**: the last story of every epic is the **demo checkpoint**: a preview deployment URL plus a five-minute phone walkthrough script that Kit runs and approves before the next epic starts (D-071).
-- **Walking skeleton** (D-070): Epics 1–4 deliver a thin but real end-to-end loop with the engine behind its final interface and only its core rules; Epics 5–6 deepen the engine and add the AI layer; Epics 7–11 complete the product; Epic 12 is the curriculum workstream that runs in parallel from Epic 2 onward and whose outputs never enter git (D-058).
+- **Research first, then the walking skeleton** (D-070, amended by D-083): Epic 12, the curriculum research workstream, runs first and to completion; its outputs never enter git (D-058), and implementation starts with S-01-01 once Kit has reviewed them. Epics 1–4 then deliver a thin but real end-to-end loop with the engine behind its final interface and only its core rules; Epics 5–6 deepen the engine and add the AI layer; Epics 7–11 complete the product. The one Epic 12 story that waits for code is S-12-13 (publish), which needs the import command (S-02-10) and the admin editor (Epic 08).
 
 ## Epic list
 
 | # | Epic | Goal | Depends on | Demo checkpoint |
 |---|---|---|---|---|
-| 01 | Foundation | Private monorepo scaffold, Supabase schema and auth, CI, Vercel deploy, engine purity guardrails | — | Sign up on a phone and see an empty Today on a preview URL |
+| 01 | Foundation | Private monorepo scaffold, Supabase schema and auth, CI, Vercel deploy, engine purity guardrails | 12 (research outputs reviewed by Kit, D-083) | Sign up on a phone and see an empty Today on a preview URL |
 | 02 | Framework schema and engine core | Framework and config schemas with validation, engine skeleton with core progression and simple priority, fixtures Puppy A/B, content import command | 01 | Test report: Puppy A advances, Puppy B simplifies; import a framework from `content/` |
 | 03 | Onboarding and Training Path | Anonymous questionnaire with branching and safety screening, goals, first engine run, Training Path, account creation and linking | 02 | Complete onboarding on a phone to the Training Path, create the account |
 | 04 | Daily loop | Today, Exercise with tally toggle, feedback sheet (all branches), engine rerun, template coaching, skip, projected days, nightly agenda cron | 03 | Run a full day on a phone; tomorrow's agenda changes with the results |
@@ -24,14 +24,16 @@ Status: written (Session 7). Owner: product + engineering. Decisions: D-070 (wal
 | 09 | Billing and freemium | Stripe checkout, portal, webhooks, entitlement, trial, locked items, paywall moments, past due, funnel events | 04 | Trial end on a seeded account, paywall, test-mode checkout, unlock |
 | 10 | PWA, offline, notifications | Installable PWA, offline Today and feedback queue, install prompt, web push reminders, weekly summary | 04 | Install on iPhone and Android, train in airplane mode, receive a reminder |
 | 11 | Launch readiness | Observability, analytics, security checklist and RLS tests, performance budgets, legal pages, marketing and pricing pages, launch gates | 06, 09, 10 | Launch-gate review: every gate green or explicitly waived |
-| 12 | Curriculum v1 (research workstream) | Deep cited research per skill, framework v1 documents in `content/`, trainer review, import and publish | 02 (schema) | Each skill: research note and v1 framework published; review recorded |
+| 12 | Curriculum v1 (research workstream) | Curriculum map and skill inventory, research protocol, deep cited research per skill, advanced behavior research (D-084), engine grounding, framework v1 documents in `content/`, trainer review, import and publish | — (runs first, D-083); S-12-13 publish needs 02 and 08 | Kit reviews the research outputs before S-01-01 starts; later, each skill: research note and v1 framework published, review recorded |
 
 ## Rough sequencing
 
 ```
+12 (research: every story but S-12-13, runs first and to completion; Kit reviews the outputs, D-083)
+↓
 01 → 02 → 03 → 04 → 05 → 06 → 07 → 09 → 10 → 11
              └─ 08 (any time after 02; needed before 12 publishes)
-             └─ 12 (runs in parallel from 02; must finish before 11)
+             └─ 12 publish (S-12-13, after 02 and 08; must finish before 11)
 ```
 
 ## Story index
@@ -49,7 +51,7 @@ Status: written (Session 7). Owner: product + engineering. Decisions: D-070 (wal
 | 09 Billing | S-09-01 Stripe setup and entitlement · S-09-02 checkout and portal · S-09-03 webhooks · S-09-04 trial and grace · S-09-05 paywall and locked items · S-09-06 funnel events · S-09-07 demo |
 | 10 PWA | S-10-01 manifest and service worker · S-10-02 offline Today and exercise · S-10-03 feedback queue · S-10-04 install prompt · S-10-05 web push and reminders cron · S-10-06 weekly summary · S-10-07 demo |
 | 11 Launch | S-11-01 observability · S-11-02 analytics · S-11-03 security checklist and RLS tests · S-11-04 performance budgets · S-11-05 legal and marketing pages · S-11-06 launch gates review |
-| 12 Curriculum | S-12-01 research protocol · S-12-02..11 per-skill research and v1 framework · S-12-12 trainer review · S-12-13 publish v1 and fixture parity |
+| 12 Curriculum | S-12-00 curriculum map and skill inventory · S-12-01 research protocol · S-12-02..11 per-skill research and v1 framework (count finalised after S-12-00) · S-12-12 trainer review · S-12-13 publish v1 and fixture parity (after Epics 02 and 08) · S-12-14 advanced behavior research · S-12-15 engine grounding |
 
 ---
-**Why**: Kit chose a walking skeleton so the product is usable within weeks and integration risk shows early, and a demo checkpoint per epic so review happens at the ten moments that matter rather than at sixty stories or only at launch. The curriculum is its own epic because it has a different owner (research, not code), a different output location (never git), and a different gate (trainer review).
+**Why**: Kit chose a walking skeleton so the product is usable within weeks and integration risk shows early, and a demo checkpoint per epic so review happens at the ten moments that matter rather than at sixty stories or only at launch. The curriculum is its own epic because it has a different owner (research, not code), a different output location (never git), and a different gate (trainer review). It runs first (D-083) because it is the work most likely to change the framework schema, and the schema's consumers all arrive with implementation: a gap found before S-01-01 is a doc edit, found after it is a migration.

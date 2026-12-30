@@ -2,7 +2,7 @@
 
 This file is the operating manual for any coding agent working in this repository (Claude Code is the primary one; `CLAUDE.md` points here). `RULES.md` is the short list of non-negotiables; this document explains how to work so that those rules hold without effort. Product and technical truth lives in `docs/` and `packages/core/docs/`; this file never restates it, it tells you where to look and in what order.
 
-Status: written (Session 9). Decisions: D-032 (agent-automated workflow), D-056..D-058 (private source, public mirror, curriculum outside git), D-070 (walking skeleton), D-071 (demo checkpoint per epic), D-079 (one story per PR), D-080 (autonomy boundary).
+Status: written (Session 9). Decisions: D-032 (agent-automated workflow), D-056..D-058 (private source, public mirror, curriculum outside git), D-070 (walking skeleton), D-071 (demo checkpoint per epic), D-079 (one story per PR), D-080 (autonomy boundary), D-083 (research first).
 
 ## 1. Roles
 
@@ -42,7 +42,7 @@ Section 2 of `architecture.md` is the authoritative layout: the engine, schemas,
 
 ## 4. The story loop (one story per pull request, D-079)
 
-1. **Pick** the next story in order from `docs/stories/epics.md`. Respect `Depends on`. Do not start the next epic until Kit has approved the current epic's demo checkpoint (D-071). Epic 12 (curriculum) runs in parallel from Epic 2 and is Kit's unless Kit assigns research to you.
+1. **Pick** the next story in order from `docs/stories/epics.md`. Respect `Depends on`. Do not start the next epic until Kit has approved the current epic's demo checkpoint (D-071). Epic 12 (curriculum research) runs to completion before S-01-01 (D-083) and is Kit's unless Kit assigns research to you.
 2. **Branch** from a fresh `origin/main`: `story/S-EE-NN-short-slug` (docs: `docs/<slug>`, fixes: `fix/<slug>`, chores: `chore/<slug>`).
 3. **Plan** in the PR description before coding when the story is M or L: files to touch, tests to write, open questions resolved by which doc. Open the PR as a draft early; CI runs on every push. Until S-01-06 lands CI, the merge gate is the pasted local check summary in the PR; RULE-060 still applies.
 4. **Test first** for logic: engine behavior starts as a fixture or property test tagged with the rule ids it covers by a `// @rule ENG-020 ENG-021` comment on the line above `it(` (TEST-001); app logic starts as a unit or integration test; schema changes start with the pgTAP assertions they must satisfy. UI gets component tests for branching behavior and an e2e update when a flow changes.
