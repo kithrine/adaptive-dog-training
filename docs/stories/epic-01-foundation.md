@@ -10,7 +10,7 @@ As the maintainer I want a pnpm workspace with `apps/web` (Next.js App Router, T
 
 - Given a fresh clone, when I run `pnpm install && pnpm dev`, then the app serves a placeholder home at `localhost:3000` and `@biscuit/core` is importable from `apps/web`.
 - Given the repo root, then `pnpm-workspace.yaml`, root `package.json` scripts (`dev`, `build`, `lint`, `typecheck`, `test`), `.nvmrc`/engines (Node LTS), Prettier and ESLint configs exist and pass.
-- Given the mirror allowlist (ARC-007), then only `apps/web`, `docs`, root `package.json`, `pnpm-workspace.yaml`, README, LICENSE, `.gitignore`, `.gitattributes` appear in the public mirror after merge.
+- Given the mirror allowlist (ARC-007), then only `apps/web`, `docs`, root `package.json`, `pnpm-workspace.yaml`, README, LICENSE, `.gitignore`, `.gitattributes`, `AGENTS.md`, `RULES.md`, `CLAUDE.md` appear in the public mirror after merge.
 
 Refs: ARC-001, ARC-006, TS-001..007, D-056.
 

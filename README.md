@@ -4,6 +4,7 @@ An adaptive dog-training coach: a rules-driven progression engine built on exper
 
 - Planning and specification: [`docs/README.md`](docs/README.md)
 - Decisions: [`docs/planning/decision-log.md`](docs/planning/decision-log.md)
+- How the coding agent works: [`AGENTS.md`](AGENTS.md); the non-negotiables: [`RULES.md`](RULES.md)
 
 Status: planning. No application code yet.
 

@@ -73,7 +73,7 @@ docs/                       # public docs (this folder)
 | ID | Rule |
 |---|---|
 | ARC-006 | `apps/web` imports the engine only as `@biscuit/core` (workspace package). It MUST NOT contain engine logic, prompts, or framework content. |
-| ARC-007 | The mirror workflow copies an explicit allowlist (`README.md`, `LICENSE`, `.gitignore`, `.gitattributes`, `docs`, `apps/web`, root `package.json`, `pnpm-workspace.yaml`) and fails if `packages/` or `content/` is present in the mirror tree. New top-level paths are private by default. |
+| ARC-007 | The mirror workflow copies an explicit allowlist (`README.md`, `LICENSE`, `AGENTS.md`, `RULES.md`, `CLAUDE.md`, `.gitignore`, `.gitattributes`, `docs`, `apps/web`, root `package.json`, `pnpm-workspace.yaml`) and fails if `packages/` or `content/` is present in the mirror tree. New top-level paths are private by default. |
 | ARC-008 | Framework bodies and research are loaded from `content/` by an admin import command and stored in the database; they are never in migrations, seeds, fixtures, or docs. |
 
 ## 3. Request flows

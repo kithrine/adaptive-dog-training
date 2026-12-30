@@ -231,7 +231,7 @@ Compare the Stripe subscription with the `subscriptions` row for the user. Resen
 
 1. Open the Actions run on the private repo. Common causes: `PUBLIC_MIRROR_DEPLOY_KEY` missing or revoked, the public repo's `main` moved (someone pushed to it), or a transient clone failure.
 2. Key problem: regenerate the deploy key pair (RUN-020 row), set the public half as a deploy key with write on `kithrine/adaptive-dog-training` and the private half as the secret. Public `main` moved: nobody should push there; reset it to the last mirror commit and re-run.
-3. Re-run with `workflow_dispatch`. Verify the public repo shows the latest subject line and the top level is still `.gitattributes .gitignore README.md docs` plus `apps`, `package.json`, `pnpm-workspace.yaml`, `LICENSE` once they exist.
+3. Re-run with `workflow_dispatch`. Verify the public repo shows the latest subject line and the top level is still `.gitattributes .gitignore AGENTS.md CLAUDE.md README.md RULES.md docs` plus `apps`, `package.json`, `pnpm-workspace.yaml`, `LICENSE` once they exist.
 
 ### RUN-081 Private content reached the public repository (S1)
 

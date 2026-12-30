@@ -49,7 +49,9 @@ Biscuit is an adaptive dog-training coach: a rules-driven progression engine bui
 | ops | `observability.md` — signals, correlation id, log catalogue, alerts, routine review, telemetry privacy | written (Session 8) |
 | ops | `testing-strategy.md` — layers, engine fixtures and rule coverage, database policy tests, AI tests, end to end, performance, security, CI gates, test data | written (Session 8) |
 | ops | `runbook.md` — incident, deploy, secret, cron, content, AI, billing, mirror, database, routine, and safety procedures | written (Session 8) |
-| root | `AGENTS.md`, `RULES.md`, `CLAUDE.md` | planned (Session 9) |
+| root | `../AGENTS.md` — how the coding agent works: roles, reading order, story loop, per-area guidance, autonomy boundary, git mechanics, scripts | written (Session 9) |
+| root | `../RULES.md` — non-negotiable rules RULE-001..074 with owning documents | written (Session 9) |
+| root | `../CLAUDE.md` — Claude Code entry point: read-first list, always rules, commands, environment notes | written (Session 9) |
 
 ## Public and private documents
 
